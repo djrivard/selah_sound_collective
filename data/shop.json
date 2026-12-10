@@ -1,0 +1,1893 @@
+{
+ "note": "Written by tools/shop_files.py. Lists the paid download files; holds no secrets.",
+ "order": [
+  "law",
+  "history",
+  "psalms-1",
+  "psalms-2",
+  "psalms-3",
+  "psalms-4",
+  "psalms-5",
+  "wisdom",
+  "prophets",
+  "gospels",
+  "letters",
+  "other"
+ ],
+ "groups": {
+  "law": {
+   "title": "The Law",
+   "subtitle": "Genesis – Deuteronomy",
+   "testament": "ot",
+   "count": 16,
+   "zipFile": "Selah Sound Collective - The Law.zip",
+   "sig": "86552c1c5ea82228",
+   "zipSize": 106006599
+  },
+  "history": {
+   "title": "The History Books",
+   "subtitle": "Joshua – Esther",
+   "testament": "ot",
+   "count": 14,
+   "zipFile": "Selah Sound Collective - The History Books.zip",
+   "sig": "0113c85f05c273c4",
+   "zipSize": 112072330
+  },
+  "psalms-1": {
+   "title": "Psalms · Book I",
+   "subtitle": "Psalms 1 – 41",
+   "testament": "ot",
+   "count": 43,
+   "zipFile": "Selah Sound Collective - Psalms · Book I.zip",
+   "sig": "77051aa485c1ed94",
+   "zipSize": 233900919
+  },
+  "psalms-2": {
+   "title": "Psalms · Book II",
+   "subtitle": "Psalms 42 – 72",
+   "testament": "ot",
+   "count": 31,
+   "zipFile": "Selah Sound Collective - Psalms · Book II.zip",
+   "sig": "1d67f6da978b1a6b",
+   "zipSize": 163519704
+  },
+  "psalms-3": {
+   "title": "Psalms · Book III",
+   "subtitle": "Psalms 73 – 89",
+   "testament": "ot",
+   "count": 17,
+   "zipFile": "Selah Sound Collective - Psalms · Book III.zip",
+   "sig": "fe24a2f5be592276",
+   "zipSize": 90144662
+  },
+  "psalms-4": {
+   "title": "Psalms · Book IV",
+   "subtitle": "Psalms 90 – 106",
+   "testament": "ot",
+   "count": 18,
+   "zipFile": "Selah Sound Collective - Psalms · Book IV.zip",
+   "sig": "f1e1045928b4f849",
+   "zipSize": 96642928
+  },
+  "psalms-5": {
+   "title": "Psalms · Book V",
+   "subtitle": "Psalms 107 – 150",
+   "testament": "ot",
+   "count": 44,
+   "zipFile": "Selah Sound Collective - Psalms · Book V.zip",
+   "sig": "6ef458d517986d74",
+   "zipSize": 255292557
+  },
+  "wisdom": {
+   "title": "Wisdom & Poetry",
+   "subtitle": "Job, Proverbs, Ecclesiastes, Song of Songs",
+   "testament": "ot",
+   "count": 15,
+   "zipFile": "Selah Sound Collective - Wisdom & Poetry.zip",
+   "sig": "ae816a520aee51eb",
+   "zipSize": 97297290
+  },
+  "prophets": {
+   "title": "The Prophets",
+   "subtitle": "Isaiah – Malachi",
+   "testament": "ot",
+   "count": 16,
+   "zipFile": "Selah Sound Collective - The Prophets.zip",
+   "sig": "f22fa906f824451f",
+   "zipSize": 106760769
+  },
+  "gospels": {
+   "title": "The Gospels & Acts",
+   "subtitle": "Matthew – Acts",
+   "testament": "nt",
+   "count": 17,
+   "zipFile": "Selah Sound Collective - The Gospels & Acts.zip",
+   "sig": "ffbad1deec91187e",
+   "zipSize": 121470567
+  },
+  "letters": {
+   "title": "The Letters & Revelation",
+   "subtitle": "Romans – Revelation",
+   "testament": "nt",
+   "count": 15,
+   "zipFile": "Selah Sound Collective - The Letters & Revelation.zip",
+   "sig": "711c2b96efc4d01a",
+   "zipSize": 97567542
+  },
+  "other": {
+   "title": "Other Songs",
+   "subtitle": "Songs drawn from across Scripture",
+   "testament": "nt",
+   "count": 6,
+   "zipFile": "Selah Sound Collective - Other Songs.zip",
+   "sig": "2175a543c0487a5a",
+   "zipSize": 37474378
+  }
+ },
+ "songs": {
+  "let-there-be-you": {
+   "group": "law",
+   "track": 1,
+   "sig": "a9e1102622c488d5",
+   "size": 6463867,
+   "file": "Let There Be You (Genesis 1) - Selah Sound Collective.mp3"
+  },
+  "alone-in-eden": {
+   "group": "law",
+   "track": 2,
+   "sig": "aacc5a5db4d66a4e",
+   "size": 5515551,
+   "file": "Alone in Eden (Genesis 2) - Selah Sound Collective.mp3"
+  },
+  "cool-of-the-day": {
+   "group": "law",
+   "track": 3,
+   "sig": "80b9cb331cad24fc",
+   "size": 8219604,
+   "file": "Cool Of The Day (Genesis 3) - Selah Sound Collective.mp3"
+  },
+  "taste-and-see": {
+   "group": "law",
+   "track": 4,
+   "sig": "a39d129a26507db0",
+   "size": 7337467,
+   "file": "Taste and See... (Genesis 3) - Selah Sound Collective.mp3"
+  },
+  "brothers-keeper": {
+   "group": "law",
+   "track": 5,
+   "sig": "f54b76423d61e54f",
+   "size": 7214957,
+   "file": "Brother's Keeper (Cain & Abel) - Selah Sound Collective.mp3"
+  },
+  "after-the-waters": {
+   "group": "law",
+   "track": 6,
+   "sig": "7d6244e6827ed91d",
+   "size": 7796341,
+   "file": "After The Waters (Genesis 6-9) - Selah Sound Collective.mp3"
+  },
+  "tongues-of-shinar": {
+   "group": "law",
+   "track": 7,
+   "sig": "0706ca759ff493fe",
+   "size": 7491877,
+   "file": "Tongues Of Shinar (Genesis 11) - Selah Sound Collective.mp3"
+  },
+  "on-this-mountain": {
+   "group": "law",
+   "track": 8,
+   "sig": "d96323b402121127",
+   "size": 7913679,
+   "file": "On This Mountain (Genesis 22) - Selah Sound Collective.mp3"
+  },
+  "a-little-less": {
+   "group": "law",
+   "track": 9,
+   "sig": "c35ca7b35c3ca90f",
+   "size": 4028877,
+   "file": "A Little Less (Leah & Rachel) - Selah Sound Collective.mp3"
+  },
+  "worth-every-year": {
+   "group": "law",
+   "track": 10,
+   "sig": "fe69ab08a87eaac8",
+   "size": 7547238,
+   "file": "Worth Every Year (Genesis 29) - Selah Sound Collective.mp3"
+  },
+  "i-will-not-let-you-go": {
+   "group": "law",
+   "track": 11,
+   "sig": "74fe500c2ea0ad07",
+   "size": 6112701,
+   "file": "I Will Not Let You Go (Genesis 32) - Selah Sound Collective.mp3"
+  },
+  "beyond-the-waters": {
+   "group": "law",
+   "track": 12,
+   "sig": "c2a0c5a5f9c0f9c5",
+   "size": 5772437,
+   "file": "Beyond The Waters (Exodus) - Selah Sound Collective.mp3"
+  },
+  "sea-of-triumph": {
+   "group": "law",
+   "track": 13,
+   "sig": "512ddaa365757f29",
+   "size": 4852424,
+   "file": "Sea of Triumph (Song of Moses) - Selah Sound Collective.mp3"
+  },
+  "when-you-have-eaten-and-are-full": {
+   "group": "law",
+   "track": 14,
+   "sig": "3e0b2864534084cf",
+   "size": 6725710,
+   "file": "When You Have Eaten and Are Full (Deuteronomy 8) - Selah Sound Collective.mp3"
+  },
+  "the-road-before-you": {
+   "group": "law",
+   "track": 15,
+   "sig": "7c1c63a02ee50cd5",
+   "size": 4364436,
+   "file": "The Road Before You (Deut. 30.19-20) - Selah Sound Collective.mp3"
+  },
+  "i-wound-and-i-heal": {
+   "group": "law",
+   "track": 16,
+   "sig": "77cd0079f846f4b4",
+   "size": 8645927,
+   "file": "I Wound and I Heal (Deuteronomy 32) - Selah Sound Collective.mp3"
+  },
+  "the-scarlet-thread": {
+   "group": "history",
+   "track": 1,
+   "sig": "0e43bba61894a84f",
+   "size": 7740112,
+   "file": "The Scarlet Thread (Joshua 2) - Selah Sound Collective.mp3"
+  },
+  "as-for-me-and-my-house": {
+   "group": "history",
+   "track": 2,
+   "sig": "f8050767c1ecfc9b",
+   "size": 6158040,
+   "file": "As For Me And My House (Joshua 24.15) - Selah Sound Collective.mp3"
+  },
+  "until-it-wasnt": {
+   "group": "history",
+   "track": 3,
+   "sig": "3f01f55cad7a6753",
+   "size": 6395973,
+   "file": "Until It Wasn't (Judges 3) - Selah Sound Collective.mp3"
+  },
+  "awake-awake": {
+   "group": "history",
+   "track": 4,
+   "sig": "6caa2f340bde570e",
+   "size": 8026172,
+   "file": "Awake, Awake (Judges 5) - Selah Sound Collective.mp3"
+  },
+  "three-hundred": {
+   "group": "history",
+   "track": 5,
+   "sig": "b05a50ef1dce9a62",
+   "size": 6024552,
+   "file": "Three Hundred (Judges 6-8) - Selah Sound Collective.mp3"
+  },
+  "cant-go-back": {
+   "group": "history",
+   "track": 6,
+   "sig": "76d56ae6263ea0b6",
+   "size": 9971418,
+   "file": "Can’t Go Back (Judges 11) - Selah Sound Collective.mp3"
+  },
+  "where-the-pillars-fall": {
+   "group": "history",
+   "track": 7,
+   "sig": "aa724afceb9c43e4",
+   "size": 7446550,
+   "file": "Where the Pillars Fall (Samson & Delilah) - Selah Sound Collective.mp3"
+  },
+  "where-you-go-ill-follow": {
+   "group": "history",
+   "track": 8,
+   "sig": "f09592bdd985d968",
+   "size": 9077147,
+   "file": "Where You Go, I'll Follow (Ruth 1) - Selah Sound Collective.mp3"
+  },
+  "reversal": {
+   "group": "history",
+   "track": 9,
+   "sig": "a0854854764bee5d",
+   "size": 5660283,
+   "file": "Reversal (1 Samuel 2.1-10) - Selah Sound Collective.mp3"
+  },
+  "five-smooth-stones": {
+   "group": "history",
+   "track": 10,
+   "sig": "0c56bc95a5f0b5db",
+   "size": 5088693,
+   "file": "Five Smooth Stones - Selah Sound Collective.mp3"
+  },
+  "the-mighty-fallen": {
+   "group": "history",
+   "track": 11,
+   "sig": "fc6a22ec9e4c02dd",
+   "size": 8245406,
+   "file": "The Mighty Fallen (2 Sam.1.17-27) - Selah Sound Collective.mp3"
+  },
+  "with-all-my-might": {
+   "group": "history",
+   "track": 12,
+   "sig": "0c405e786b9216df",
+   "size": 13545365,
+   "file": "With All My Might (2 Sam.6.14-18) - Selah Sound Collective.mp3"
+  },
+  "where-the-sky-broke": {
+   "group": "history",
+   "track": 13,
+   "sig": "57c86f762ab3a987",
+   "size": 9561801,
+   "file": "Where The Sky Broke (2 Samuel 11) - Selah Sound Collective.mp3"
+  },
+  "the-still-small-voice": {
+   "group": "history",
+   "track": 14,
+   "sig": "4d0e810fd541f8ab",
+   "size": 9127486,
+   "file": "The Still Small Voice (1 Kings 19.12) - Selah Sound Collective.mp3"
+  },
+  "where-im-planted": {
+   "group": "psalms-1",
+   "track": 1,
+   "sig": "5909f472379f6f4a",
+   "size": 5357470,
+   "file": "Where I'm Planted (Psalm 1) - Selah Sound Collective.mp3"
+  },
+  "he-reigns-alone": {
+   "group": "psalms-1",
+   "track": 2,
+   "sig": "6853d9fec7082580",
+   "size": 5517150,
+   "file": "He Reigns Alone (Psalm 2) - Selah Sound Collective.mp3"
+  },
+  "lifter-of-my-head": {
+   "group": "psalms-1",
+   "track": 3,
+   "sig": "dd818964f1e8e327",
+   "size": 5612453,
+   "file": "Lifter of My Head (Psalm 3) - Selah Sound Collective.mp3"
+  },
+  "in-perfect-peace": {
+   "group": "psalms-1",
+   "track": 4,
+   "sig": "7cb13d4ba5f5ace9",
+   "size": 5846245,
+   "file": "In Perfect Peace (Psalm 4) - Selah Sound Collective.mp3"
+  },
+  "refuge": {
+   "group": "psalms-1",
+   "track": 5,
+   "sig": "b34db2bb55dba9f5",
+   "size": 5477328,
+   "file": "Refuge (Psalm 5) - Selah Sound Collective.mp3"
+  },
+  "have-mercy": {
+   "group": "psalms-1",
+   "track": 6,
+   "sig": "662dce27879a84af",
+   "size": 4976966,
+   "file": "Have Mercy (Psalm 6) - Selah Sound Collective.mp3"
+  },
+  "in-the-shadow-of-justice": {
+   "group": "psalms-1",
+   "track": 7,
+   "sig": "1802c37213388195",
+   "size": 5417357,
+   "file": "In The Shadow of Justice (Psalm 7) - Selah Sound Collective.mp3"
+  },
+  "your-majesty-knows-no-bounds": {
+   "group": "psalms-1",
+   "track": 8,
+   "sig": "e23728cdcc44471b",
+   "size": 5124587,
+   "file": "Your Majesty Knows No Bounds (Psalm 8) - Selah Sound Collective.mp3"
+  },
+  "with-all-my-heart": {
+   "group": "psalms-1",
+   "track": 9,
+   "sig": "3e8d98e87402eb3b",
+   "size": 4299816,
+   "file": "With All My Heart (Psalm 9) - Selah Sound Collective.mp3"
+  },
+  "you-see-all": {
+   "group": "psalms-1",
+   "track": 10,
+   "sig": "aaa90ac2389b2b39",
+   "size": 8716778,
+   "file": "You See All (Psalm 10) - Selah Sound Collective.mp3"
+  },
+  "though-the-foundations-crumble": {
+   "group": "psalms-1",
+   "track": 11,
+   "sig": "abd8467bf4ed5fa4",
+   "size": 5860200,
+   "file": "Though the Foundations Crumble (Psalm 11) - Selah Sound Collective.mp3"
+  },
+  "in-this-shadowland": {
+   "group": "psalms-1",
+   "track": 12,
+   "sig": "12a118e53451d81f",
+   "size": 5816652,
+   "file": "In This Shadowland (Psalm 12) - Selah Sound Collective.mp3"
+  },
+  "how-long-until-dawn": {
+   "group": "psalms-1",
+   "track": 13,
+   "sig": "e809fc00023ccd81",
+   "size": 5271076,
+   "file": "How Long Until Dawn (Psalm 13) - Selah Sound Collective.mp3"
+  },
+  "fools-in-their-fury": {
+   "group": "psalms-1",
+   "track": 14,
+   "sig": "08a923c24b8e45bc",
+   "size": 5304366,
+   "file": "Fools In Their Fury (Psalm 14) - Selah Sound Collective.mp3"
+  },
+  "who-may-dwell": {
+   "group": "psalms-1",
+   "track": 15,
+   "sig": "7cb20a6991c531a7",
+   "size": 5275961,
+   "file": "Who May Dwell (Psalm 15) - Selah Sound Collective.mp3"
+  },
+  "shining-light": {
+   "group": "psalms-1",
+   "track": 16,
+   "sig": "9f1715177f85e7b2",
+   "size": 4523380,
+   "file": "Shining Light (Psalm 16) - Selah Sound Collective.mp3"
+  },
+  "shield-me": {
+   "group": "psalms-1",
+   "track": 17,
+   "sig": "714bc8a6e791b3bf",
+   "size": 4824672,
+   "file": "Shield Me (Psalm 17) - Selah Sound Collective.mp3"
+  },
+  "my-rock-my-strength": {
+   "group": "psalms-1",
+   "track": 18,
+   "sig": "79588bd7c0f3685b",
+   "size": 6760017,
+   "file": "My Rock, My Strength (Psalm 18) - Selah Sound Collective.mp3"
+  },
+  "silent-symphony": {
+   "group": "psalms-1",
+   "track": 19,
+   "sig": "86a2448e92bea64f",
+   "size": 4331637,
+   "file": "Silent Symphony (Psalm 19) - Selah Sound Collective.mp3"
+  },
+  "answer-my-call": {
+   "group": "psalms-1",
+   "track": 20,
+   "sig": "e8eda393f9661f4b",
+   "size": 4179841,
+   "file": "Answer My Call (Psalm 20) - Selah Sound Collective.mp3"
+  },
+  "crown-of-glory": {
+   "group": "psalms-1",
+   "track": 21,
+   "sig": "f7372d3b61cf2db1",
+   "size": 5267019,
+   "file": "Crown of Glory (Psalm 21) - Selah Sound Collective.mp3"
+  },
+  "still-i-remember": {
+   "group": "psalms-1",
+   "track": 22,
+   "sig": "fd212c1af67ac7b1",
+   "size": 5592189,
+   "file": "Still I Remember (Psalm 22) - Selah Sound Collective.mp3"
+  },
+  "leaping-shadows": {
+   "group": "psalms-1",
+   "track": 23,
+   "sig": "2deba3915eb45e62",
+   "size": 4070689,
+   "file": "Leaping Shadows (Psalm 23) - Selah Sound Collective.mp3"
+  },
+  "valley-of-the-shadow": {
+   "group": "psalms-1",
+   "track": 24,
+   "sig": "4480bbd496a5d882",
+   "size": 8683157,
+   "file": "Valley of the Shadow (Psalm 23) - Selah Sound Collective.mp3"
+  },
+  "you-are-with-me": {
+   "group": "psalms-1",
+   "track": 25,
+   "sig": "b33f75e4cfdc2308",
+   "size": 6448143,
+   "file": "You Are With Me (Psalm 23) - Selah Sound Collective.mp3"
+  },
+  "let-the-king-of-glory-in": {
+   "group": "psalms-1",
+   "track": 26,
+   "sig": "24164c19f8f01794",
+   "size": 5175360,
+   "file": "Let the King of Glory In (Psalm 24) - Selah Sound Collective.mp3"
+  },
+  "draw-me-closer": {
+   "group": "psalms-1",
+   "track": 27,
+   "sig": "2a7f4d16335ecfc1",
+   "size": 7944406,
+   "file": "Draw Me Closer (Psalm 25) - Selah Sound Collective.mp3"
+  },
+  "walk-in-truth": {
+   "group": "psalms-1",
+   "track": 28,
+   "sig": "3d888c215aa04d54",
+   "size": 5161391,
+   "file": "Walk In Truth (Psalm 26) - Selah Sound Collective.mp3"
+  },
+  "unshaken": {
+   "group": "psalms-1",
+   "track": 29,
+   "sig": "3e036513f66d741e",
+   "size": 5208263,
+   "file": "Unshaken (Psalm 27) - Selah Sound Collective.mp3"
+  },
+  "my-rock": {
+   "group": "psalms-1",
+   "track": 30,
+   "sig": "30ade08031863919",
+   "size": 5843343,
+   "file": "My Rock (Psalm 28) - Selah Sound Collective.mp3"
+  },
+  "the-voice-that-shakes-the-earth": {
+   "group": "psalms-1",
+   "track": 31,
+   "sig": "6b4e2f91b8275028",
+   "size": 5136298,
+   "file": "The Voice That Shakes the Earth (Psalm 29) - Selah Sound Collective.mp3"
+  },
+  "lifted": {
+   "group": "psalms-1",
+   "track": 32,
+   "sig": "97b4b30356811d25",
+   "size": 5274162,
+   "file": "Lifted (Psalm 30) - Selah Sound Collective.mp3"
+  },
+  "my-times-are-yours": {
+   "group": "psalms-1",
+   "track": 33,
+   "sig": "5f0c11af745a78e0",
+   "size": 5073396,
+   "file": "My Times Are Yours (Psalm 31) - Selah Sound Collective.mp3"
+  },
+  "no-more-hiding": {
+   "group": "psalms-1",
+   "track": 34,
+   "sig": "0f7e7335709a2180",
+   "size": 5067003,
+   "file": "No More Hiding (Psalm 32) - Selah Sound Collective.mp3"
+  },
+  "the-creators-canvas": {
+   "group": "psalms-1",
+   "track": 35,
+   "sig": "d430cc11362633ef",
+   "size": 5300854,
+   "file": "The Creator's Canvas (Psalm 33) - Selah Sound Collective.mp3"
+  },
+  "taste-and-see-psalm-34": {
+   "group": "psalms-1",
+   "track": 36,
+   "sig": "431f679fe8073a79",
+   "size": 4435414,
+   "file": "Taste And See (Psalm 34) - Selah Sound Collective.mp3"
+  },
+  "rise-against-the-storm": {
+   "group": "psalms-1",
+   "track": 37,
+   "sig": "34e30b5ad9f30912",
+   "size": 5822202,
+   "file": "Rise Against The Storm (Psalm 35) - Selah Sound Collective.mp3"
+  },
+  "in-your-light": {
+   "group": "psalms-1",
+   "track": 38,
+   "sig": "1eab5207cf5bf317",
+   "size": 5356316,
+   "file": "In Your Light (Psalm 36) - Selah Sound Collective.mp3"
+  },
+  "rest-in-stillness": {
+   "group": "psalms-1",
+   "track": 39,
+   "sig": "e53765b3d17484dd",
+   "size": 5453169,
+   "file": "Rest In Stillness (Psalm 37) - Selah Sound Collective.mp3"
+  },
+  "dont-forsake-me": {
+   "group": "psalms-1",
+   "track": 40,
+   "sig": "22c1038f132069b1",
+   "size": 4851731,
+   "file": "Don't Forsake Me (Psalm 38) - Selah Sound Collective.mp3"
+  },
+  "vapor-and-mist": {
+   "group": "psalms-1",
+   "track": 41,
+   "sig": "d36b2263879d838c",
+   "size": 4098521,
+   "file": "Vapor and Mist (Psalm 39) - Selah Sound Collective.mp3"
+  },
+  "a-new-song": {
+   "group": "psalms-1",
+   "track": 42,
+   "sig": "58256170b869b741",
+   "size": 5952969,
+   "file": "A New Song (Psalm 40) - Selah Sound Collective.mp3"
+  },
+  "when-i-am-weak": {
+   "group": "psalms-1",
+   "track": 43,
+   "sig": "ab0a5e9e07c4f072",
+   "size": 4181170,
+   "file": "When I am Weak (Psalm 41) - Selah Sound Collective.mp3"
+  },
+  "where-are-you-my-shelter": {
+   "group": "psalms-2",
+   "track": 1,
+   "sig": "808f716cb7887508",
+   "size": 5098227,
+   "file": "Where Are You, My Shelter (Psalm 42) - Selah Sound Collective.mp3"
+  },
+  "vindicate": {
+   "group": "psalms-2",
+   "track": 2,
+   "sig": "07f665f62a61abeb",
+   "size": 5077966,
+   "file": "Vindicate (Psalm 43) - Selah Sound Collective.mp3"
+  },
+  "we-have-heard": {
+   "group": "psalms-2",
+   "track": 3,
+   "sig": "f2dc85b6ee32db74",
+   "size": 4328185,
+   "file": "We Have Heard (Psalm 44) - Selah Sound Collective.mp3"
+  },
+  "heart-of-a-king": {
+   "group": "psalms-2",
+   "track": 4,
+   "sig": "b25ce487170c261b",
+   "size": 5174136,
+   "file": "Heart Of A King (Psalm 45) - Selah Sound Collective.mp3"
+  },
+  "be-still-and-know": {
+   "group": "psalms-2",
+   "track": 5,
+   "sig": "58b9121289362c1b",
+   "size": 5185330,
+   "file": "Be Still And Know (Psalm 46) - Selah Sound Collective.mp3"
+  },
+  "rise-and-sing": {
+   "group": "psalms-2",
+   "track": 6,
+   "sig": "e192a91e986a7015",
+   "size": 5537223,
+   "file": "Rise and Sing (Psalm 47) - Selah Sound Collective.mp3"
+  },
+  "city-of-our-god": {
+   "group": "psalms-2",
+   "track": 7,
+   "sig": "0495ceedbcf5afae",
+   "size": 4447025,
+   "file": "City Of Our God (Psalm 48) - Selah Sound Collective.mp3"
+  },
+  "rich-mans-folly": {
+   "group": "psalms-2",
+   "track": 8,
+   "sig": "a0ca19e93e80c7b7",
+   "size": 5136357,
+   "file": "Rich Man's Folly (Psalm 49) - Selah Sound Collective.mp3"
+  },
+  "the-perfect-one": {
+   "group": "psalms-2",
+   "track": 9,
+   "sig": "c9c8268fb98a58ba",
+   "size": 4092626,
+   "file": "The Perfect One (Psalm 50) - Selah Sound Collective.mp3"
+  },
+  "create-in-me": {
+   "group": "psalms-2",
+   "track": 10,
+   "sig": "02672ef6bfbd2ded",
+   "size": 2923153,
+   "file": "Create In Me (Psalm 51) - Selah Sound Collective.mp3"
+  },
+  "like-an-olive-tree": {
+   "group": "psalms-2",
+   "track": 11,
+   "sig": "f3981dbf947419a5",
+   "size": 5242433,
+   "file": "Like An Olive Tree (Psalm 52) - Selah Sound Collective.mp3"
+  },
+  "empty-towers": {
+   "group": "psalms-2",
+   "track": 12,
+   "sig": "47cd3b85f59da3b5",
+   "size": 4061508,
+   "file": "Empty Towers (Psalm 53) - Selah Sound Collective.mp3"
+  },
+  "vindicate-me": {
+   "group": "psalms-2",
+   "track": 13,
+   "sig": "62a93d1382f01f49",
+   "size": 5932603,
+   "file": "Vindicate Me (Psalm 54) - Selah Sound Collective.mp3"
+  },
+  "where-are-you-lord": {
+   "group": "psalms-2",
+   "track": 14,
+   "sig": "b790770e5625216c",
+   "size": 5117568,
+   "file": "Where Are You Lord (Psalm 55) - Selah Sound Collective.mp3"
+  },
+  "when-im-afraid": {
+   "group": "psalms-2",
+   "track": 15,
+   "sig": "7b3f3b3cc23fdfd2",
+   "size": 4993652,
+   "file": "When I'm Afraid (Psalm 56) - Selah Sound Collective.mp3"
+  },
+  "glory-arise": {
+   "group": "psalms-2",
+   "track": 16,
+   "sig": "591a09fb98940124",
+   "size": 6637165,
+   "file": "Glory Arise (Psalm 57) - Selah Sound Collective.mp3"
+  },
+  "let-justice-roll-psalm-58": {
+   "group": "psalms-2",
+   "track": 17,
+   "sig": "28a73e3c2e946059",
+   "size": 5546686,
+   "file": "Let Justice Roll (Psalm 58) - Selah Sound Collective.mp3"
+  },
+  "survive": {
+   "group": "psalms-2",
+   "track": 18,
+   "sig": "8ca3df5818108af1",
+   "size": 4628518,
+   "file": "Survive (Psalm 59) - Selah Sound Collective.mp3"
+  },
+  "through-the-valley-we-rise": {
+   "group": "psalms-2",
+   "track": 19,
+   "sig": "1b349c4bf5c87af7",
+   "size": 5158150,
+   "file": "Through The Valley We Rise (Psalm 60) - Selah Sound Collective.mp3"
+  },
+  "rock-of-ages": {
+   "group": "psalms-2",
+   "track": 20,
+   "sig": "193a80ea438a2916",
+   "size": 4376989,
+   "file": "Rock of Ages (Psalm 61) - Selah Sound Collective.mp3"
+  },
+  "you-are-my-rock": {
+   "group": "psalms-2",
+   "track": 21,
+   "sig": "e3918e0237015ed5",
+   "size": 5782866,
+   "file": "You Are My Rock (Psalm 62) - Selah Sound Collective.mp3"
+  },
+  "like-sweet-honey": {
+   "group": "psalms-2",
+   "track": 22,
+   "sig": "4c05be947ead79e2",
+   "size": 5159679,
+   "file": "Like Sweet Honey (Psalm 63) - Selah Sound Collective.mp3"
+  },
+  "arrows-of-dawn": {
+   "group": "psalms-2",
+   "track": 23,
+   "sig": "f3bd896d9238f073",
+   "size": 8727034,
+   "file": "Arrows of Dawn (Psalm 64) - Selah Sound Collective.mp3"
+  },
+  "zions-song": {
+   "group": "psalms-2",
+   "track": 24,
+   "sig": "b41ffc6785a57aaf",
+   "size": 5858487,
+   "file": "Zion's Song (Psalm 65) - Selah Sound Collective.mp3"
+  },
+  "come-and-see": {
+   "group": "psalms-2",
+   "track": 25,
+   "sig": "c873e58561c47600",
+   "size": 6206292,
+   "file": "Come and See (Psalm 66) - Selah Sound Collective.mp3"
+  },
+  "your-ways-are-known": {
+   "group": "psalms-2",
+   "track": 26,
+   "sig": "1ac0a832d1217368",
+   "size": 3880182,
+   "file": "Your Ways Are Known (Psalm 67) - Selah Sound Collective.mp3"
+  },
+  "rise-up": {
+   "group": "psalms-2",
+   "track": 27,
+   "sig": "f83e534dab0bbd73",
+   "size": 7347136,
+   "file": "Rise Up (Psalm 68) - Selah Sound Collective.mp3"
+  },
+  "drowning": {
+   "group": "psalms-2",
+   "track": 28,
+   "sig": "3656e62b38fad77f",
+   "size": 7258788,
+   "file": "Drowning (Psalm 69) - Selah Sound Collective.mp3"
+  },
+  "though-i-am-weak": {
+   "group": "psalms-2",
+   "track": 29,
+   "sig": "f336d7af43a3d40c",
+   "size": 4064470,
+   "file": "Though I Am Weak (Psalm 70) - Selah Sound Collective.mp3"
+  },
+  "through-all-my-days": {
+   "group": "psalms-2",
+   "track": 30,
+   "sig": "915421f6859bdd89",
+   "size": 5296377,
+   "file": "Through All My Days (Psalm 71) - Selah Sound Collective.mp3"
+  },
+  "like-rain": {
+   "group": "psalms-2",
+   "track": 31,
+   "sig": "3cc9879e80632d47",
+   "size": 5235847,
+   "file": "Like Rain (Psalm 72) - Selah Sound Collective.mp3"
+  },
+  "my-portion-forever": {
+   "group": "psalms-3",
+   "track": 1,
+   "sig": "00cc1844b8d74844",
+   "size": 5812847,
+   "file": "My Portion Forever (Psalm 73) - Selah Sound Collective.mp3"
+  },
+  "mercy-rolls-in": {
+   "group": "psalms-3",
+   "track": 2,
+   "sig": "a130eda1886682b0",
+   "size": 5143142,
+   "file": "Mercy Rolls In (Psalm 74) - Selah Sound Collective.mp3"
+  },
+  "a-cup-in-his-hand": {
+   "group": "psalms-3",
+   "track": 3,
+   "sig": "61bd9d21fdbb53c8",
+   "size": 5147441,
+   "file": "A Cup In His Hand (Psalm 75) - Selah Sound Collective.mp3"
+  },
+  "forever-just": {
+   "group": "psalms-3",
+   "track": 4,
+   "sig": "4f99c81248ac8d9c",
+   "size": 5102982,
+   "file": "Forever Just (Psalm 76) - Selah Sound Collective.mp3"
+  },
+  "where-shadows-whisper": {
+   "group": "psalms-3",
+   "track": 5,
+   "sig": "e9a3d8d4709491c9",
+   "size": 5838173,
+   "file": "Where Shadows Whisper (Psalm 77) - Selah Sound Collective.mp3"
+  },
+  "a-covenant-forever": {
+   "group": "psalms-3",
+   "track": 6,
+   "sig": "6200f5cc4375d00a",
+   "size": 5295304,
+   "file": "A Covenant Forever (Psalm 78) - Selah Sound Collective.mp3"
+  },
+  "ashes-and-light": {
+   "group": "psalms-3",
+   "track": 7,
+   "sig": "4f40c2b83629dd0e",
+   "size": 4420180,
+   "file": "Ashes & Light (Psalm 79) - Selah Sound Collective.mp3"
+  },
+  "shine-upon-us": {
+   "group": "psalms-3",
+   "track": 8,
+   "sig": "094baee3b2b1be16",
+   "size": 5463148,
+   "file": "Shine Upon Us (Psalm 80) - Selah Sound Collective.mp3"
+  },
+  "the-sound-of-freedom": {
+   "group": "psalms-3",
+   "track": 9,
+   "sig": "6288a8504ce24a56",
+   "size": 5043372,
+   "file": "The Sound of Freedom (Psalm 81) - Selah Sound Collective.mp3"
+  },
+  "heart-of-the-judge": {
+   "group": "psalms-3",
+   "track": 10,
+   "sig": "b1ab8fc5df832b11",
+   "size": 4374864,
+   "file": "Heart Of The Judge (Psalm 82) - Selah Sound Collective.mp3"
+  },
+  "cries-of-silence": {
+   "group": "psalms-3",
+   "track": 11,
+   "sig": "bbcb1709025c879a",
+   "size": 5411061,
+   "file": "Cries of Silence (Psalm 83) - Selah Sound Collective.mp3"
+  },
+  "better-is-one-day": {
+   "group": "psalms-3",
+   "track": 12,
+   "sig": "6fe31d69c82a4584",
+   "size": 5569217,
+   "file": "Better is One Day (Psalm 84) - Selah Sound Collective.mp3"
+  },
+  "turn-again-o-light": {
+   "group": "psalms-3",
+   "track": 13,
+   "sig": "3ab5be4eef08b2fb",
+   "size": 5865458,
+   "file": "Turn Again, O Light (Psalm 85) - Selah Sound Collective.mp3"
+  },
+  "bend-your-ear-to-me": {
+   "group": "psalms-3",
+   "track": 14,
+   "sig": "03eb4f1d41ae94b9",
+   "size": 6584402,
+   "file": "Bend Your Ear To Me (Psalm 86) - Selah Sound Collective.mp3"
+  },
+  "zion-rising": {
+   "group": "psalms-3",
+   "track": 15,
+   "sig": "a90c11ecd8cbf5cc",
+   "size": 4810991,
+   "file": "Zion Rising (Psalm 87) - Selah Sound Collective.mp3"
+  },
+  "fading-light": {
+   "group": "psalms-3",
+   "track": 16,
+   "sig": "e2fbed7cfb728dd8",
+   "size": 5167402,
+   "file": "Fading Light (Psalm 88) - Selah Sound Collective.mp3"
+  },
+  "forever-faithful": {
+   "group": "psalms-3",
+   "track": 17,
+   "sig": "038357ae9d3d7c56",
+   "size": 5090708,
+   "file": "Forever Faithful (Psalm 89) - Selah Sound Collective.mp3"
+  },
+  "a-thousand-like-a-day": {
+   "group": "psalms-4",
+   "track": 1,
+   "sig": "c10731f8499535d8",
+   "size": 5690071,
+   "file": "A Thousand Like A Day (Psalm 90) - Selah Sound Collective.mp3"
+  },
+  "a-thousand-may-fall": {
+   "group": "psalms-4",
+   "track": 2,
+   "sig": "d33a24dd71f19544",
+   "size": 4759619,
+   "file": "A Thousand May Fall (Psalm 91) - Selah Sound Collective.mp3"
+  },
+  "mornings-eternal-song": {
+   "group": "psalms-4",
+   "track": 3,
+   "sig": "2ef10d9ae40c6c89",
+   "size": 4953514,
+   "file": "Morning's Eternal Song (Psalm 92) - Selah Sound Collective.mp3"
+  },
+  "mighty-forever": {
+   "group": "psalms-4",
+   "track": 4,
+   "sig": "2a4926a4fa932902",
+   "size": 4821571,
+   "file": "Mighty Forever (Psalm 93) - Selah Sound Collective.mp3"
+  },
+  "breath-of-justice": {
+   "group": "psalms-4",
+   "track": 5,
+   "sig": "617ad8b69f36fb69",
+   "size": 5782924,
+   "file": "Breath of Justice (Psalm 94) - Selah Sound Collective.mp3"
+  },
+  "come-let-us-sing": {
+   "group": "psalms-4",
+   "track": 6,
+   "sig": "446d97bb624b7dfb",
+   "size": 6927367,
+   "file": "Come, Let Us Sing (Psalm 95) - Selah Sound Collective.mp3"
+  },
+  "sing-to-the-stars": {
+   "group": "psalms-4",
+   "track": 7,
+   "sig": "20214b7de44d7479",
+   "size": 6148367,
+   "file": "Sing To The Stars (Psalm 96) - Selah Sound Collective.mp3"
+  },
+  "unshaken-reign": {
+   "group": "psalms-4",
+   "track": 8,
+   "sig": "f9446618c55494b7",
+   "size": 4839058,
+   "file": "Unshaken Reign (Psalm 97) - Selah Sound Collective.mp3"
+  },
+  "let-the-rivers-sing": {
+   "group": "psalms-4",
+   "track": 9,
+   "sig": "8d699437daa3e4dc",
+   "size": 4488035,
+   "file": "Let The Rivers Sing (Psalm 98) - Selah Sound Collective.mp3"
+  },
+  "holy-light-eternal": {
+   "group": "psalms-4",
+   "track": 10,
+   "sig": "590f54db10c943ef",
+   "size": 7076654,
+   "file": "Holy Light Eternal (Psalm 99) - Selah Sound Collective.mp3"
+  },
+  "joyful-noise": {
+   "group": "psalms-4",
+   "track": 11,
+   "sig": "0ce88f9392ea3fb3",
+   "size": 4618825,
+   "file": "Joyful Noise (Psalm 100) - Selah Sound Collective.mp3"
+  },
+  "uphold-the-promise": {
+   "group": "psalms-4",
+   "track": 12,
+   "sig": "34da7c38c98905b5",
+   "size": 5657043,
+   "file": "Uphold the Promise (Psalm 101) - Selah Sound Collective.mp3"
+  },
+  "threads-of-hope": {
+   "group": "psalms-4",
+   "track": 13,
+   "sig": "d07f64c304ddd3c2",
+   "size": 5148740,
+   "file": "Threads of Hope (Psalm 102) - Selah Sound Collective.mp3"
+  },
+  "a-frail-whisper": {
+   "group": "psalms-4",
+   "track": 14,
+   "sig": "bbc3542c8a83b93d",
+   "size": 5801744,
+   "file": "A Frail Whisper (Psalm 103) - Selah Sound Collective.mp3"
+  },
+  "look-to-the-morning-light": {
+   "group": "psalms-4",
+   "track": 15,
+   "sig": "1568f1581e51c03a",
+   "size": 4421523,
+   "file": "Look To The Morning Light (Psalm 104) - Selah Sound Collective.mp3"
+  },
+  "remember-his-wonders": {
+   "group": "psalms-4",
+   "track": 16,
+   "sig": "b8b8f302ae641217",
+   "size": 3999628,
+   "file": "Remember His Wonders (Psalm 105) - Selah Sound Collective.mp3"
+  },
+  "every-forgotten-cry": {
+   "group": "psalms-4",
+   "track": 17,
+   "sig": "2a9413e79cb4cd35",
+   "size": 4849868,
+   "file": "Every Forgotten Cry (Psalm 106) - Selah Sound Collective.mp3"
+  },
+  "nevertheless": {
+   "group": "psalms-4",
+   "track": 18,
+   "sig": "3f5915218517f9d2",
+   "size": 6654147,
+   "file": "Nevertheless (Psalm 106) - Selah Sound Collective.mp3"
+  },
+  "wanderers-respite": {
+   "group": "psalms-5",
+   "track": 1,
+   "sig": "947b5eb70b13a455",
+   "size": 8969142,
+   "file": "Wanderer's Respite (Psalm 107) - Selah Sound Collective.mp3"
+  },
+  "awake-my-soul": {
+   "group": "psalms-5",
+   "track": 2,
+   "sig": "c83177d627c229f2",
+   "size": 4835662,
+   "file": "Awake My Soul (Psalm 108) - Selah Sound Collective.mp3"
+  },
+  "forsaken-yet-free": {
+   "group": "psalms-5",
+   "track": 3,
+   "sig": "478f0f84881c7315",
+   "size": 4944753,
+   "file": "Forsaken Yet Free (Psalm 109) - Selah Sound Collective.mp3"
+  },
+  "your-throne-forever": {
+   "group": "psalms-5",
+   "track": 4,
+   "sig": "ea5093565dc54165",
+   "size": 5670383,
+   "file": "Your Throne Forever (Psalm 110) - Selah Sound Collective.mp3"
+  },
+  "all-wonders": {
+   "group": "psalms-5",
+   "track": 5,
+   "sig": "51ec732c1b62e631",
+   "size": 4979365,
+   "file": "All Wonders (Psalm 111) - Selah Sound Collective.mp3"
+  },
+  "light-for-the-upright": {
+   "group": "psalms-5",
+   "track": 6,
+   "sig": "f707da3dc2180723",
+   "size": 5358202,
+   "file": "Light For The Upright (Psalm 112) - Selah Sound Collective.mp3"
+  },
+  "from-dawn-to-eternity": {
+   "group": "psalms-5",
+   "track": 7,
+   "sig": "689e0a863c52211e",
+   "size": 7643704,
+   "file": "From Dawn To Eternity (Psalm 113) - Selah Sound Collective.mp3"
+  },
+  "when-mountains-leapt": {
+   "group": "psalms-5",
+   "track": 8,
+   "sig": "96e44e4ce775e6e6",
+   "size": 5805371,
+   "file": "When Mountains Leapt (Psalm 114) - Selah Sound Collective.mp3"
+  },
+  "not-unto-us": {
+   "group": "psalms-5",
+   "track": 9,
+   "sig": "8505185241fa2502",
+   "size": 5315506,
+   "file": "Not Unto Us (Psalm 115) - Selah Sound Collective.mp3"
+  },
+  "unbroken-vows": {
+   "group": "psalms-5",
+   "track": 10,
+   "sig": "317d6a334eea20fc",
+   "size": 5154166,
+   "file": "Unbroken Vows (Psalm 116) - Selah Sound Collective.mp3"
+  },
+  "all-nations-sing": {
+   "group": "psalms-5",
+   "track": 11,
+   "sig": "d62ba0e398a59d03",
+   "size": 4572060,
+   "file": "All Nations Sing (Psalm 117) - Selah Sound Collective.mp3"
+  },
+  "the-open-gates": {
+   "group": "psalms-5",
+   "track": 12,
+   "sig": "469f1beed846b4c8",
+   "size": 5022386,
+   "file": "The Open Gates (Psalm 118) - Selah Sound Collective.mp3"
+  },
+  "light-to-my-feet": {
+   "group": "psalms-5",
+   "track": 13,
+   "sig": "54e3d8027b488a9b",
+   "size": 5848338,
+   "file": "Light To My Feet (Psalm 119) - Selah Sound Collective.mp3"
+  },
+  "a-pilgrims-shelter": {
+   "group": "psalms-5",
+   "track": 14,
+   "sig": "4d45189976ce06ae",
+   "size": 5638670,
+   "file": "A Pilgrim's Shelter (Psalm 120) - Selah Sound Collective.mp3"
+  },
+  "guardian": {
+   "group": "psalms-5",
+   "track": 15,
+   "sig": "b0ecf77d1f2840a3",
+   "size": 4477175,
+   "file": "Guardian (Psalm 121) - Selah Sound Collective.mp3"
+  },
+  "lets-go-to-his-house": {
+   "group": "psalms-5",
+   "track": 16,
+   "sig": "f02054c8d002c2ed",
+   "size": 5096381,
+   "file": "Let's Go To His House (Psalm 122) - Selah Sound Collective.mp3"
+  },
+  "a-souls-gaze": {
+   "group": "psalms-5",
+   "track": 17,
+   "sig": "f8b0f78d004c37cb",
+   "size": 5678280,
+   "file": "A Soul's Gaze (Psalm 123) - Selah Sound Collective.mp3"
+  },
+  "the-keepers-hand": {
+   "group": "psalms-5",
+   "track": 18,
+   "sig": "6ad5bcf80865f7e6",
+   "size": 5515956,
+   "file": "The Keeper's Hand (Psalm 124) - Selah Sound Collective.mp3"
+  },
+  "never-moved-always-strong": {
+   "group": "psalms-5",
+   "track": 19,
+   "sig": "99d8679541982ec9",
+   "size": 6044175,
+   "file": "Never Moved, Always Strong (Psalm 125) - Selah Sound Collective.mp3"
+  },
+  "restore-us-again": {
+   "group": "psalms-5",
+   "track": 20,
+   "sig": "1a65327e17a5532a",
+   "size": 4737764,
+   "file": "Restore Us Again (Psalm 126) - Selah Sound Collective.mp3"
+  },
+  "unless-the-lord-builds": {
+   "group": "psalms-5",
+   "track": 21,
+   "sig": "3e572c3812d00067",
+   "size": 5835430,
+   "file": "Unless The Lord Builds (Psalm 127) - Selah Sound Collective.mp3"
+  },
+  "blessed-and-brave": {
+   "group": "psalms-5",
+   "track": 22,
+   "sig": "eb0ad722221b386c",
+   "size": 4601986,
+   "file": "Blessed and Brave (Psalm 128) - Selah Sound Collective.mp3"
+  },
+  "out-of-the-depths": {
+   "group": "psalms-5",
+   "track": 23,
+   "sig": "3fde6523bc3b71fe",
+   "size": 5843176,
+   "file": "Out Of The Depths (Psalm 129) - Selah Sound Collective.mp3"
+  },
+  "morning-will-break": {
+   "group": "psalms-5",
+   "track": 24,
+   "sig": "da3cfbfcf599630b",
+   "size": 5799221,
+   "file": "Morning Will Break (Psalm 130) - Selah Sound Collective.mp3"
+  },
+  "heart-like-a-whisper": {
+   "group": "psalms-5",
+   "track": 25,
+   "sig": "b287cc0b25ec01c1",
+   "size": 4657040,
+   "file": "Heart Like A Whisper (Psalm 131) - Selah Sound Collective.mp3"
+  },
+  "promise-of-zion": {
+   "group": "psalms-5",
+   "track": 26,
+   "sig": "b7114b1d0cbab982",
+   "size": 5834185,
+   "file": "Promise of Zion (Psalm 132) - Selah Sound Collective.mp3"
+  },
+  "like-oil-running-down": {
+   "group": "psalms-5",
+   "track": 27,
+   "sig": "744137a50052019f",
+   "size": 4628895,
+   "file": "Like Oil Running Down (Psalm 133) - Selah Sound Collective.mp3"
+  },
+  "bless-the-name": {
+   "group": "psalms-5",
+   "track": 28,
+   "sig": "796f3fc7b350f4c6",
+   "size": 4927219,
+   "file": "Bless The Name (Psalm 134) - Selah Sound Collective.mp3"
+  },
+  "sing-it-loud": {
+   "group": "psalms-5",
+   "track": 29,
+   "sig": "351a86ff56ae21b0",
+   "size": 7057282,
+   "file": "Sing it Loud (Psalm 135) - Selah Sound Collective.mp3"
+  },
+  "endless-mercy-flow": {
+   "group": "psalms-5",
+   "track": 30,
+   "sig": "8aff8b1813622b02",
+   "size": 4336216,
+   "file": "Endless Mercy Flow (Psalm 136) - Selah Sound Collective.mp3"
+  },
+  "rivers-of-babylon-psalm-137": {
+   "group": "psalms-5",
+   "track": 31,
+   "sig": "fcb4d0fe6e1df70e",
+   "size": 8395660,
+   "file": "Rivers of Babylon (Psalm 137) - Selah Sound Collective.mp3"
+  },
+  "you-lift-me-up": {
+   "group": "psalms-5",
+   "track": 32,
+   "sig": "c6cf80ab9ea9dce8",
+   "size": 5876352,
+   "file": "You Lift Me Up (Psalm 138) - Selah Sound Collective.mp3"
+  },
+  "you-know-me": {
+   "group": "psalms-5",
+   "track": 33,
+   "sig": "9e6b6888ba889feb",
+   "size": 7720590,
+   "file": "You Know Me (Psalm 139) - Selah Sound Collective.mp3"
+  },
+  "beneath-the-storm": {
+   "group": "psalms-5",
+   "track": 34,
+   "sig": "3fba49a193f22d39",
+   "size": 5010149,
+   "file": "Beneath The Storm (Psalm 140) - Selah Sound Collective.mp3"
+  },
+  "let-my-prayer-rise": {
+   "group": "psalms-5",
+   "track": 35,
+   "sig": "a3f935174d50135b",
+   "size": 5358839,
+   "file": "Let My Prayer Rise (Psalm 141) - Selah Sound Collective.mp3"
+  },
+  "a-refuge-for-my-soul": {
+   "group": "psalms-5",
+   "track": 36,
+   "sig": "00eeb0b0e06aa327",
+   "size": 9523340,
+   "file": "A Refuge For My Soul (Psalm 142) - Selah Sound Collective.mp3"
+  },
+  "rise-up-in-fury": {
+   "group": "psalms-5",
+   "track": 37,
+   "sig": "724439c08c371a13",
+   "size": 8678872,
+   "file": "Rise Up in Fury (Psalm 143) - Selah Sound Collective.mp3"
+  },
+  "bow-the-heavens": {
+   "group": "psalms-5",
+   "track": 38,
+   "sig": "dd17da9fcf075632",
+   "size": 8044976,
+   "file": "Bow The Heavens (Psalm 144) - Selah Sound Collective.mp3"
+  },
+  "victory-song": {
+   "group": "psalms-5",
+   "track": 39,
+   "sig": "2e5d3d2dd44b495f",
+   "size": 4217315,
+   "file": "Victory Song (Psalm 145) - Selah Sound Collective.mp3"
+  },
+  "blessed-are-those": {
+   "group": "psalms-5",
+   "track": 40,
+   "sig": "59dd620f2983920b",
+   "size": 5505738,
+   "file": "Blessed Are Those (Psalm 146) - Selah Sound Collective.mp3"
+  },
+  "lift-the-broken": {
+   "group": "psalms-5",
+   "track": 41,
+   "sig": "6e1487c97edcece1",
+   "size": 5864272,
+   "file": "Lift The Broken (Psalm 147) - Selah Sound Collective.mp3"
+  },
+  "breath-of-praise": {
+   "group": "psalms-5",
+   "track": 42,
+   "sig": "84d55f2b2b596a0d",
+   "size": 5764633,
+   "file": "Breath of Praise (Psalm 148) - Selah Sound Collective.mp3"
+  },
+  "overflow": {
+   "group": "psalms-5",
+   "track": 43,
+   "sig": "1d10ae73552ff703",
+   "size": 5032006,
+   "file": "Overflow (Psalm 149) - Selah Sound Collective.mp3"
+  },
+  "till-the-kingdom-come": {
+   "group": "psalms-5",
+   "track": 44,
+   "sig": "306d0f762cf285bf",
+   "size": 5461552,
+   "file": "Till The Kingdom Come (Psalm 150) - Selah Sound Collective.mp3"
+  },
+  "when-morning-stars-sang": {
+   "group": "wisdom",
+   "track": 1,
+   "sig": "da52f5588cacf128",
+   "size": 4893730,
+   "file": "When Morning Stars Sang (Job) - Selah Sound Collective.mp3"
+  },
+  "beyond-what-i-know": {
+   "group": "wisdom",
+   "track": 2,
+   "sig": "bbe0550800ddb3f4",
+   "size": 6025030,
+   "file": "Beyond What I Know (Prov.1.2-5) - Selah Sound Collective.mp3"
+  },
+  "hand-i-cant-see": {
+   "group": "wisdom",
+   "track": 3,
+   "sig": "6bc13828496e5c22",
+   "size": 7699242,
+   "file": "Hand I Can't See (Proverbs 3.5-6) - Selah Sound Collective.mp3"
+  },
+  "seven-times": {
+   "group": "wisdom",
+   "track": 4,
+   "sig": "e9b2df8866cc069e",
+   "size": 4565309,
+   "file": "Seven Times (Proverbs 24.16) - Selah Sound Collective.mp3"
+  },
+  "far-above-rubies": {
+   "group": "wisdom",
+   "track": 5,
+   "sig": "1bfd98fab7c7c3fa",
+   "size": 7101785,
+   "file": "Far Above Rubies (Proverbs 31) - Selah Sound Collective.mp3"
+  },
+  "wisdom-of-the-wind": {
+   "group": "wisdom",
+   "track": 6,
+   "sig": "e53e666b4a32eed2",
+   "size": 7840075,
+   "file": "Wisdom of the Wind (Solomon's Vanity) - Selah Sound Collective.mp3"
+  },
+  "perfect-timing": {
+   "group": "wisdom",
+   "track": 7,
+   "sig": "3d431477f6366fae",
+   "size": 4752652,
+   "file": "Perfect Timing (Ecclesiastes 3) - Selah Sound Collective.mp3"
+  },
+  "kiss-me-with-your-love": {
+   "group": "wisdom",
+   "track": 8,
+   "sig": "a0ca3d413570cb01",
+   "size": 6729287,
+   "file": "Kiss Me With Your Love (Song of Songs 1) - Selah Sound Collective.mp3"
+  },
+  "under-the-blossom-shade": {
+   "group": "wisdom",
+   "track": 9,
+   "sig": "86a0abf40bbc358e",
+   "size": 6442990,
+   "file": "Under The Blossom Shade (Song of Songs 2) - Selah Sound Collective.mp3"
+  },
+  "search-through-the-night": {
+   "group": "wisdom",
+   "track": 10,
+   "sig": "c126b9a70269cdab",
+   "size": 6439501,
+   "file": "Search Through The Night (Song of Songs 3) - Selah Sound Collective.mp3"
+  },
+  "your-love-my-crown": {
+   "group": "wisdom",
+   "track": 11,
+   "sig": "c26432414662a8bf",
+   "size": 7512361,
+   "file": "Your Love, My Crown (Song of Songs 4) - Selah Sound Collective.mp3"
+  },
+  "open-to-me": {
+   "group": "wisdom",
+   "track": 12,
+   "sig": "33a34f48288fa44e",
+   "size": 6612658,
+   "file": "Open To Me (Song of Songs 5) - Selah Sound Collective.mp3"
+  },
+  "among-the-lilies": {
+   "group": "wisdom",
+   "track": 13,
+   "sig": "75c65efb2ed650ef",
+   "size": 5452300,
+   "file": "Among The Lilies (Song of Songs 6) - Selah Sound Collective.mp3"
+  },
+  "sweeter-than-wine": {
+   "group": "wisdom",
+   "track": 14,
+   "sig": "5e12d20b192f6581",
+   "size": 7478013,
+   "file": "Sweeter Than Wine (Song of Songs 7) - Selah Sound Collective.mp3"
+  },
+  "seal-upon-my-heart": {
+   "group": "wisdom",
+   "track": 15,
+   "sig": "82309ad8aa947170",
+   "size": 7748731,
+   "file": "Seal Upon My Heart (Song of Songs 8) - Selah Sound Collective.mp3"
+  },
+  "river-running-uphill": {
+   "group": "prophets",
+   "track": 1,
+   "sig": "a727582e04295968",
+   "size": 7808919,
+   "file": "River Running Uphill (Isaiah 2.2-3) - Selah Sound Collective.mp3"
+  },
+  "when-lions-lie-down": {
+   "group": "prophets",
+   "track": 2,
+   "sig": "6406b7620a15458a",
+   "size": 7699891,
+   "file": "When Lions Lie Down (Isaiah 11) - Selah Sound Collective.mp3"
+  },
+  "rise-like-eagles": {
+   "group": "prophets",
+   "track": 3,
+   "sig": "2b88ebce56b4fa4d",
+   "size": 5007015,
+   "file": "Rise Like Eagles (Isaiah 40) - Selah Sound Collective.mp3"
+  },
+  "engraved-in-your-palm": {
+   "group": "prophets",
+   "track": 4,
+   "sig": "78c63e6324815908",
+   "size": 8407043,
+   "file": "Engraved In Your Palm (Isaiah 49.14-16) - Selah Sound Collective.mp3"
+  },
+  "beauty-from-ashes": {
+   "group": "prophets",
+   "track": 5,
+   "sig": "a50d8424ec1d82a0",
+   "size": 6452714,
+   "file": "Beauty From Ashes (Isaiah 61.3) - Selah Sound Collective.mp3"
+  },
+  "quiet-deceiver": {
+   "group": "prophets",
+   "track": 6,
+   "sig": "c41c6f2a57c13be3",
+   "size": 6064793,
+   "file": "Quiet Deceiver (Jeremiah 17.9) - Selah Sound Collective.mp3"
+  },
+  "letter-to-babylon": {
+   "group": "prophets",
+   "track": 7,
+   "sig": "9f50cc4caa0e6407",
+   "size": 7122766,
+   "file": "Letter to Babylon (Jeremiah 29.11-14) - Selah Sound Collective.mp3"
+  },
+  "lamentation-for-the-bright-one": {
+   "group": "prophets",
+   "track": 8,
+   "sig": "2f77b9b6f6b1659d",
+   "size": 7283542,
+   "file": "Lamentation For The Bright One (Ezekiel 28.12-19) - Selah Sound Collective.mp3"
+  },
+  "breath-from-dust": {
+   "group": "prophets",
+   "track": 9,
+   "sig": "40ac876b7cd4ddd2",
+   "size": 5652577,
+   "file": "Breath From Dust (Ezekiel 37) - Selah Sound Collective.mp3"
+  },
+  "even-if-not": {
+   "group": "prophets",
+   "track": 10,
+   "sig": "f219b0bb6eaded87",
+   "size": 4915944,
+   "file": "Even If Not... (Daniel 3.17-18) - Selah Sound Collective.mp3"
+  },
+  "open-wide-the-window": {
+   "group": "prophets",
+   "track": 11,
+   "sig": "60ffe03e1e0d78c6",
+   "size": 6490614,
+   "file": "Open Wide The Window (Dan.6.10-14) - Selah Sound Collective.mp3"
+  },
+  "out-of-the-belly-of-hell": {
+   "group": "prophets",
+   "track": 12,
+   "sig": "14d14f65595cae19",
+   "size": 7426483,
+   "file": "Out Of The Belly Of Hell (Jonah 2) - Selah Sound Collective.mp3"
+  },
+  "in-that-day": {
+   "group": "prophets",
+   "track": 13,
+   "sig": "1b23184b7bd18d3c",
+   "size": 6489913,
+   "file": "In That Day (Micah 4) - Selah Sound Collective.mp3"
+  },
+  "yet-i-will-rejoice": {
+   "group": "prophets",
+   "track": 14,
+   "sig": "dbd28346a8262998",
+   "size": 5814879,
+   "file": "Yet, I Will Rejoice (Habakkuk) - Selah Sound Collective.mp3"
+  },
+  "in-one-day": {
+   "group": "prophets",
+   "track": 15,
+   "sig": "bb6350a6fa5835e2",
+   "size": 8801451,
+   "file": "In One Day (Zechariah 3) - Selah Sound Collective.mp3"
+  },
+  "turn-the-hearts": {
+   "group": "prophets",
+   "track": 16,
+   "sig": "b0271a4543cd8379",
+   "size": 5318519,
+   "file": "Turn The Hearts (Malachi 4.1-6) - Selah Sound Collective.mp3"
+  },
+  "forty": {
+   "group": "gospels",
+   "track": 1,
+   "sig": "358779a11084856b",
+   "size": 11518010,
+   "file": "Forty (Matthew 4) - Selah Sound Collective.mp3"
+  },
+  "who-the-world-forgot": {
+   "group": "gospels",
+   "track": 2,
+   "sig": "6f419d0515a3b4c9",
+   "size": 10321311,
+   "file": "Who the World Forgot (Matthew 5) - Selah Sound Collective.mp3"
+  },
+  "dear-father": {
+   "group": "gospels",
+   "track": 3,
+   "sig": "4c60c68a56459690",
+   "size": 6508223,
+   "file": "Dear Father (Matthew 6.8-13) - Selah Sound Collective.mp3"
+  },
+  "ill-seek-you-first": {
+   "group": "gospels",
+   "track": 4,
+   "sig": "3b64aa32a05d3b64",
+   "size": 5031373,
+   "file": "I'll Seek You First (Matt.6.33) - Selah Sound Collective.mp3"
+  },
+  "you-will-find-rest": {
+   "group": "gospels",
+   "track": 5,
+   "sig": "6a742d548403beae",
+   "size": 5213865,
+   "file": "You Will Find Rest (Matthew 11) - Selah Sound Collective.mp3"
+  },
+  "lanterns-in-the-oil": {
+   "group": "gospels",
+   "track": 6,
+   "sig": "ea696d5025a24b3c",
+   "size": 7957075,
+   "file": "Lanterns In The Oil (Matthew 25) - Selah Sound Collective.mp3"
+  },
+  "lord-is-it-i": {
+   "group": "gospels",
+   "track": 7,
+   "sig": "16846768ca533cb6",
+   "size": 5451706,
+   "file": "Lord, Is It I- (Matthew 26.21-22) - Selah Sound Collective.mp3"
+  },
+  "he-lifts-the-lowly": {
+   "group": "gospels",
+   "track": 8,
+   "sig": "687ff8b2a8846476",
+   "size": 7593897,
+   "file": "He Lifts The Lowly (Luke 1.46-56) - Selah Sound Collective.mp3"
+  },
+  "now-my-eyes-have-seen": {
+   "group": "gospels",
+   "track": 9,
+   "sig": "599cff6ad0be49a5",
+   "size": 5837567,
+   "file": "Now My Eyes Have Seen (Luke 2.29-32) - Selah Sound Collective.mp3"
+  },
+  "running-to-meet-me": {
+   "group": "gospels",
+   "track": 10,
+   "sig": "bb723f5675d951e9",
+   "size": 7576084,
+   "file": "Running To Meet Me (Luke 15.11-32) - Selah Sound Collective.mp3"
+  },
+  "one-thing-lacked": {
+   "group": "gospels",
+   "track": 11,
+   "sig": "d6c3c22a699610cd",
+   "size": 5602815,
+   "file": "One Thing Lacked (Luke 18.18-23) - Selah Sound Collective.mp3"
+  },
+  "till-i-come": {
+   "group": "gospels",
+   "track": 12,
+   "sig": "383825fb5cfbf33d",
+   "size": 6205774,
+   "file": "Till I Come (Luke 19.11-29) - Selah Sound Collective.mp3"
+  },
+  "under-the-fig-tree": {
+   "group": "gospels",
+   "track": 13,
+   "sig": "9c3442a4f2252488",
+   "size": 8142341,
+   "file": "Under The Fig Tree (John 1.48-51) - Selah Sound Collective.mp3"
+  },
+  "let-them-be-one": {
+   "group": "gospels",
+   "track": 14,
+   "sig": "544bffdcb004da1d",
+   "size": 6979842,
+   "file": "Let Them Be One (John 17) - Selah Sound Collective.mp3"
+  },
+  "rushing-wind": {
+   "group": "gospels",
+   "track": 15,
+   "sig": "d50b28f66bd13bba",
+   "size": 7961132,
+   "file": "Rushing Wind (Acts 2) - Selah Sound Collective.mp3"
+  },
+  "damascus-road": {
+   "group": "gospels",
+   "track": 16,
+   "sig": "929bdb9712c35c9f",
+   "size": 6681437,
+   "file": "Damascus Road (Acts 9) - Selah Sound Collective.mp3"
+  },
+  "river-at-midnight": {
+   "group": "gospels",
+   "track": 17,
+   "sig": "a46cd37d138dc746",
+   "size": 6884067,
+   "file": "River At Midnight (Acts 16.25-26) - Selah Sound Collective.mp3"
+  },
+  "all-things": {
+   "group": "letters",
+   "track": 1,
+   "sig": "1b5fe312409f20e0",
+   "size": 5044612,
+   "file": "All Things (Romans 8.28) - Selah Sound Collective.mp3"
+  },
+  "not-ashes-but-breath": {
+   "group": "letters",
+   "track": 2,
+   "sig": "53fc6b4767b6f486",
+   "size": 7377548,
+   "file": "Not Ashes, But Breath (Romans 12.1-2) - Selah Sound Collective.mp3"
+  },
+  "jars-of-clay": {
+   "group": "letters",
+   "track": 3,
+   "sig": "6bf905de496ea05f",
+   "size": 5427844,
+   "file": "Jars of Clay (2 Cor.4.7) - Selah Sound Collective.mp3"
+  },
+  "fruits-of-the-spirit": {
+   "group": "letters",
+   "track": 4,
+   "sig": "4b198674d4723baf",
+   "size": 6445915,
+   "file": "Fruits of the Spirit (Gal.5.22-23) - Selah Sound Collective.mp3"
+  },
+  "dont-grow-weary": {
+   "group": "letters",
+   "track": 5,
+   "sig": "ba163edd54919999",
+   "size": 5261277,
+   "file": "Don't Grow Weary (Galatians 6.9) - Selah Sound Collective.mp3"
+  },
+  "one-body-one-spirit": {
+   "group": "letters",
+   "track": 6,
+   "sig": "82d8b64a6fede5ed",
+   "size": 5118552,
+   "file": "One Body, One Spirit - Selah Sound Collective.mp3"
+  },
+  "the-quiet-flame": {
+   "group": "letters",
+   "track": 7,
+   "sig": "22ac41db6829b28f",
+   "size": 6163867,
+   "file": "The Quiet Flame (Philippians 4.11-13) - Selah Sound Collective.mp3"
+  },
+  "stay-awake": {
+   "group": "letters",
+   "track": 8,
+   "sig": "f463038bb7e940ce",
+   "size": 6533362,
+   "file": "Stay Awake (1Thes.5.3-6) - Selah Sound Collective.mp3"
+  },
+  "the-life-that-now-is": {
+   "group": "letters",
+   "track": 9,
+   "sig": "00fa3a226eebfe8c",
+   "size": 7921657,
+   "file": "The Life That Now Is (1 Timothy 4) - Selah Sound Collective.mp3"
+  },
+  "by-faith-we-rise": {
+   "group": "letters",
+   "track": 10,
+   "sig": "9c544b8e5bf189c3",
+   "size": 6760576,
+   "file": "By Faith We Rise (Hebrews 11) - Selah Sound Collective.mp3"
+  },
+  "count-it-joy": {
+   "group": "letters",
+   "track": 11,
+   "sig": "83f475e8ba92f507",
+   "size": 6561525,
+   "file": "Count It Joy (James 1.2-4) - Selah Sound Collective.mp3"
+  },
+  "make-it-true": {
+   "group": "letters",
+   "track": 12,
+   "sig": "4b2500ec1e17e1ee",
+   "size": 6339300,
+   "file": "Make It True (James 1.22-27) - Selah Sound Collective.mp3"
+  },
+  "let-it-be-love": {
+   "group": "letters",
+   "track": 13,
+   "sig": "9eb29c691816556c",
+   "size": 5996024,
+   "file": "Let It Be Love (1 John 4.7) - Selah Sound Collective.mp3"
+  },
+  "i-stand-by-the-door": {
+   "group": "letters",
+   "track": 14,
+   "sig": "38983a29e655f3ea",
+   "size": 8663910,
+   "file": "I Stand By The Door (Rev.3.14-22) - Selah Sound Collective.mp3"
+  },
+  "no-more-tears": {
+   "group": "letters",
+   "track": 15,
+   "sig": "72289003182a0648",
+   "size": 7947825,
+   "file": "No More Tears (Revelation 21) - Selah Sound Collective.mp3"
+  },
+  "broken-hallelujahs": {
+   "group": "other",
+   "track": 1,
+   "sig": "45ceb6680ec69e83",
+   "size": 5370130,
+   "file": "Broken Hallelujahs - Selah Sound Collective.mp3"
+  },
+  "chosen-fire": {
+   "group": "other",
+   "track": 2,
+   "sig": "718562d3b8b23e75",
+   "size": 5821438,
+   "file": "Chosen Fire - Selah Sound Collective.mp3"
+  },
+  "forgotten-light": {
+   "group": "other",
+   "track": 3,
+   "sig": "1312a1ff3b2fb1b7",
+   "size": 6054052,
+   "file": "Forgotten Light - Selah Sound Collective.mp3"
+  },
+  "let-justice-roll": {
+   "group": "other",
+   "track": 4,
+   "sig": "f04c1cc64ae5a280",
+   "size": 4760662,
+   "file": "Let Justice Roll - Selah Sound Collective.mp3"
+  },
+  "six-thousand-years": {
+   "group": "other",
+   "track": 5,
+   "sig": "86a6859bb9f16b9f",
+   "size": 9162494,
+   "file": "Six Thousand Years - Selah Sound Collective.mp3"
+  },
+  "the-kingdom-remains": {
+   "group": "other",
+   "track": 6,
+   "sig": "df04496d232c224e",
+   "size": 6304402,
+   "file": "The Kingdom Remains - Selah Sound Collective.mp3"
+  }
+ }
+}

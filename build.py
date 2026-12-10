@@ -59,7 +59,8 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
-def head(site, title, desc, root, og_image=None, canonical=None, extra="", og_type="website", jsonld=None):
+def head(site, title, desc, root, og_image=None, canonical=None, extra="", og_type="website", jsonld=None,
+         robots="index, follow, max-image-preview:large, max-snippet:-1"):
     og = og_image or site.get("ogImage", "")
     if og and not og.startswith("http"):
         base = site.get("baseUrl", "").rstrip("/")
@@ -83,7 +84,7 @@ def head(site, title, desc, root, og_image=None, canonical=None, extra="", og_ty
                 '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}'
                 "gtag('js',new Date());gtag('config','G-HXR5J1NDZB');</script>")
     bits.append(f'<meta property="og:site_name" content="{esc(site["siteName"])}">')
-    bits.append('<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">')
+    bits.append(f'<meta name="robots" content="{esc(robots)}">')
     bits.append('<meta name="twitter:card" content="summary_large_image">')
     bits.append(f'<meta name="twitter:title" content="{esc(title)}">')
     bits.append(f'<meta name="twitter:description" content="{esc(desc)}">')
@@ -784,6 +785,7 @@ def render_support(site, root=""):
     cta = ('<div class="cta-row" style="justify-content:center">' + "".join(btns) + '</div>') if btns else ""
 
     inner = f"""{stream}
+    {render_shop(site, root)}
     <div class="support-card">
     <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
     <p class="prose" style="margin-bottom:0">Selah Sound Collective is a labour of love. What you give goes to God&rsquo;s Work, and to sending kids to camp &mdash; the ones who have earned a week away, and the ones whose families cannot get them there.</p>
@@ -793,6 +795,172 @@ def render_support(site, root=""):
     </div>"""
     return content_page(site, root, "support", "Give", "Support the Work",
                         "Help keep the songs coming.", inner, "support.html")
+
+
+# ---------------------------------------------------------------------------
+# Paid downloads ("Own the Music"). The files themselves are made by
+# tools/shop_files.py, which records them in data/shop.json; the checkout and
+# download links are Cloudflare Pages Functions in functions/ + shop/.
+# ---------------------------------------------------------------------------
+
+def shop_manifest():
+    p = DATA / "shop.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+
+def _mb(n):
+    return f"{n / 1e6:.0f} MB" if n and n >= 1e6 else (f"{n / 1e6:.1f} MB" if n else "")
+
+
+def render_shop(site, root=""):
+    shop = site.get("shop") or {}
+    man = shop_manifest()
+    if not shop.get("enabled") or not shop.get("paypalClientId") or not man:
+        return ""
+    groups = man["groups"]
+    ot = sum(g["count"] for g in groups.values() if g["testament"] == "ot")
+    nt = sum(g["count"] for g in groups.values() if g["testament"] == "nt")
+    total = ot + nt
+    size = sum((s.get("size") or 0) for s in man["songs"].values())
+    discs = max(1, -(-size // 680_000_000))
+    pr = {k: v["price"] for k, v in shop["products"].items()}
+    ship = shop["shipping"]
+    cards = [
+        ("ot", "Old Testament Collection", f"${pr['ot']}", f"{ot} songs",
+         "Genesis to Malachi, with all 150 psalms", ""),
+        ("nt", "New Testament Collection", f"${pr['nt']}", f"{nt} songs",
+         "Matthew to Revelation, plus songs drawn from across Scripture", ""),
+        ("all", "Complete Collection", f"${pr['all']}", f"All {total} songs",
+         "Every song, Old and New Testament", "Best value"),
+        ("set", "On USB or MP3 Discs", f"${pr['set']}", f"All {total} songs, mailed to you",
+         f"A USB stick or {discs} MP3 discs, with the downloads included", ""),
+    ]
+    html_cards = "".join(
+        f'<button type="button" class="shop-card" data-product="{k}" aria-pressed="false">'
+        + (f'<span class="sc-badge">{esc(badge)}</span>' if badge else "")
+        + f'<span class="sc-name">{esc(name)}</span><span class="sc-price">{esc(price)}'
+        + ('<small> + shipping</small>' if k == "set" else "")
+        + f'</span><span class="sc-count">{esc(count)}</span><span class="sc-desc">{esc(desc)}</span></button>'
+        for k, name, price, count, desc, badge in cards)
+    cfg = {"clientId": shop["paypalClientId"], "currency": shop.get("currency", "CAD"),
+           "products": shop["products"], "formats": shop["formats"], "shipping": ship}
+    fmt_opts = "".join(
+        f'<label class="sco-opt"><input type="radio" name="fmt" value="{esc(k)}"{" checked" if i == 0 else ""}>'
+        f'<span>{esc(v)}' + ('<em> — plays in computers and most car stereos</em>' if k == "mp3cd" else "")
+        + '</span></label>' for i, (k, v) in enumerate(shop["formats"].items()))
+    return f"""<section class="shop" id="own" data-shop='{esc(json.dumps(cfg, ensure_ascii=False))}'>
+    <div class="shop-label">Own the music</div>
+    <p class="shop-lede">Take the songs with you. Every song comes as an MP3 with its album art, ready for your phone, car or computer. New songs join your collection as they are released, and every purchase supports the same work as a gift.</p>
+    <div class="shop-cards">{html_cards}</div>
+    <div class="shop-checkout" id="shopCheckout" hidden>
+      <div class="sco-head"><span class="sco-name" id="scoName"></span><span class="sco-total" id="scoTotal"></span></div>
+      <div class="sco-opts" id="scoOpts" hidden>
+        <fieldset><legend>Format</legend>{fmt_opts}</fieldset>
+        <fieldset><legend>Shipping</legend>
+          <label class="sco-opt"><input type="radio" name="ship" value="ca" checked><span>Canada &mdash; ${ship['ca']}</span></label>
+          <label class="sco-opt"><input type="radio" name="ship" value="intl"><span>Outside Canada &mdash; ${ship['intl']}</span></label>
+        </fieldset>
+      </div>
+      <div class="sco-pp" id="ppButtons"></div>
+      <p class="sco-msg" id="scoMsg" role="status" aria-live="polite"></p>
+    </div>
+    <p class="shop-fine">Prices in Canadian dollars. Pay with PayPal or any credit or debit card &mdash; no PayPal account needed. Already bought? <a href="{root}downloads/">Find your downloads</a>.</p>
+    <script src="{vurl(root, "assets/shop.js")}" defer></script>
+    </section>"""
+
+
+def render_downloads(site, songs, man, root="../"):
+    by_slug = {s["slug"]: s for s in songs}
+    sections = []
+    toc = []
+    for gid in man["order"]:
+        g = man["groups"][gid]
+        rows = []
+        items = sorted(((slug, v) for slug, v in man["songs"].items() if v["group"] == gid),
+                       key=lambda x: x[1]["track"])
+        for slug, v in items:
+            s = by_slug.get(slug)
+            if not s:
+                continue
+            thumb = (f'<img src="{vurl(root, "thumbs/" + slug + ".jpg")}" alt="" width="56" height="56" loading="lazy">'
+                     if (SRC / "thumbs" / f"{slug}.jpg").exists() else '<span class="dlr-noart"></span>')
+            rows.append(
+                f'<li class="dl-row">{thumb}<span class="dlr-text"><span class="dlr-title">{esc(s["title"])}</span>'
+                f'<span class="dlr-ref">{esc(s.get("scripture") or "")}</span></span>'
+                f'<span class="dlr-size">{_mb(v.get("size"))}</span>'
+                f'<a class="dlr-btn" data-mp3="{esc(slug)}" aria-label="Download {esc(s["title"])}">MP3</a></li>')
+        toc.append(f'<a class="chip" href="#g-{gid}" data-t="{g["testament"]}">{esc(g["title"])}</a>')
+        sections.append(
+            f'<section class="dl-group" id="g-{gid}" data-t="{g["testament"]}" hidden>'
+            f'<div class="dlg-head"><div><h2>{esc(g["title"])}</h2>'
+            f'<div class="dlg-sub">{esc(g["subtitle"])} &middot; {g["count"]} song{"s" if g["count"] != 1 else ""}</div></div>'
+            f'<a class="btn btn-goldline dlg-zip" data-zip="{gid}"><span>Whole album &middot; ZIP {_mb(g.get("zipSize"))}</span></a></div>'
+            f'<ol class="dl-list">{"".join(rows)}</ol></section>')
+    desc = "Your Selah Sound Collective downloads."
+    h = head(site, f"Your Downloads — {site['siteName']}", desc, root, robots="noindex, nofollow")
+    body = f"""<body>
+<div class="page-bg"></div>
+{nav(site, root, "support")}
+<main class="page dl-page">
+  <div class="page-head">
+    <div class="eyebrow">Own the Music</div>
+    <h1>Your Downloads</h1>
+    <div class="rule"></div>
+  </div>
+  <p class="dl-loading" id="dlLoading">Checking your link&hellip;</p>
+  <div class="dl-gate" id="dlGate" hidden>
+    <p>Bought a collection? Open the link from your purchase, or find your order here.</p>
+    <form class="dl-find" id="dlFind">
+      <label>Email you paid with<input type="email" name="email" required autocomplete="email"></label>
+      <label>Order number<input type="text" name="invoice" required placeholder="SSC-XXXXXXXX" autocomplete="off"></label>
+      <button class="btn btn-play" type="submit"><span>Find my downloads</span></button>
+    </form>
+    <p class="dl-msg" id="dlMsg" role="status" aria-live="polite"></p>
+    <p class="dl-note">Your order number is on your PayPal receipt. Still stuck? Write to <a href="mailto:hello@selahsoundcollective.com">hello@selahsoundcollective.com</a>.<br>Not a buyer yet? <a href="{root}support.html#own">See the collections</a>.</p>
+  </div>
+  <div class="dl-owned" id="dlOwned" hidden>
+    <div class="dl-thanks" id="dlThanks" hidden></div>
+    <div class="dl-keep">
+      <p><strong>Keep this page.</strong> It is your private link to your songs &mdash; bookmark it, or email it to yourself. Order number: <b id="dlInvoice"></b></p>
+      <div class="cta-row"><button class="btn btn-goldline" type="button" id="dlCopy"><span>Copy my link</span></button><a class="btn btn-goldline" id="dlMail"><span>Email me the link</span></a></div>
+    </div>
+    <nav class="dl-toc">{"".join(toc)}</nav>
+    {"".join(sections)}
+  </div>
+</main>
+{footer(site, root)}
+<script src="{vurl(root, "assets/site.js")}"></script>
+<script src="{vurl(root, "assets/downloads.js")}"></script>
+</body></html>"""
+    return h + body
+
+
+def write_shop_files(site, songs):
+    shop = site.get("shop") or {}
+    # shop/config.js — what the Functions charge, straight from site.json
+    cfg = {"paypalClientId": shop.get("paypalClientId", ""), "paypalEnv": shop.get("paypalEnv", "live"),
+           "currency": shop.get("currency", "CAD"), "products": shop.get("products", {}),
+           "formats": shop.get("formats", {}), "shipping": shop.get("shipping", {})}
+    (ROOT / "shop").mkdir(exist_ok=True)
+    (ROOT / "shop" / "config.js").write_text(
+        "// Written by build.py from data/site.json (\"shop\"). Edit prices there, not here.\n"
+        f"export const CONFIG = {json.dumps(cfg, indent=2, ensure_ascii=False)};\n", encoding="utf-8")
+    man = shop_manifest()
+    if not man:
+        return
+    live = [s for s in songs if s.get("status") == "published"]
+    tm = {gid: g["testament"] for gid, g in man["groups"].items()}
+    cat = {"songs": {slug: {"t": tm[v["group"]], "g": v["group"], "file": v["file"]}
+                     for slug, v in man["songs"].items()},
+           "groups": {gid: {"t": g["testament"], "zipFile": g["zipFile"]} for gid, g in man["groups"].items()}}
+    (OUT / "downloads").mkdir(exist_ok=True)
+    (OUT / "downloads" / "catalog.json").write_text(json.dumps(cat, separators=(",", ":"), ensure_ascii=False),
+                                                    encoding="utf-8")
+    (OUT / "downloads" / "index.html").write_text(render_downloads(site, live, man), encoding="utf-8")
+    missing = sorted(s["slug"] for s in live if s["slug"] not in man["songs"])
+    if missing:
+        print(f"  !! no download file yet for {len(missing)} song(s): {', '.join(missing)}"
+              f" -- run tools/shop_files.py")
 
 
 def write_seo_files(site, songs):
@@ -881,6 +1049,8 @@ def main():
     (OUT / "songs").mkdir(parents=True, exist_ok=True)
     shutil.copytree(SRC / "assets", OUT / "assets")
     shutil.copytree(SRC / "covers", OUT / "covers")
+    if (SRC / "thumbs").is_dir():
+        shutil.copytree(SRC / "thumbs", OUT / "thumbs")
     if have_src_audio and not remote_audio:
         shutil.copytree(src_audio, OUT / "audio", dirs_exist_ok=True)
 
@@ -888,7 +1058,9 @@ def main():
     # Cloudflare Pages: long-cache fingerprinted assets, always revalidate pages
     headers = ("/*\n  X-Content-Type-Options: nosniff\n  Cache-Control: public, max-age=0, must-revalidate\n"
                "/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n"
-               "/covers/*\n  Cache-Control: public, max-age=31536000, immutable\n")
+               "/covers/*\n  Cache-Control: public, max-age=31536000, immutable\n"
+               "/thumbs/*\n  Cache-Control: public, max-age=31536000, immutable\n"
+               "/downloads/*\n  X-Robots-Tag: noindex, nofollow\n")
     if not remote_audio:
         headers += "/audio/*\n  Cache-Control: public, max-age=31536000, immutable\n"
     (OUT / "_headers").write_text(headers, encoding="utf-8")
@@ -917,6 +1089,7 @@ def main():
 
     print(f"Built site -> {OUT}")
     print(f"  songs: {len(songs)} total, {built} published pages")
+    write_shop_files(site, songs)
     write_seo_files(site, songs)
     print(f"  pages: index, about, contact, support + {built} song page(s)")
 
