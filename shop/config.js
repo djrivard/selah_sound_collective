@@ -1,6 +1,6 @@
 // Written by build.py from data/site.json ("shop"). Edit prices there, not here.
 export const CONFIG = {
-  "paypalClientId": "",
+  "paypalClientId": "BAA8QlrVjG8Pt53un-ZZdBGzaDxT2mXxay5YVXBID8SMCH3xYX_PU0X-XIYEEPQ_dPqIUR6Jmc496cMq_s",
   "paypalEnv": "live",
   "currency": "CAD",
   "products": {
