@@ -883,6 +883,11 @@ def render_shop(site, root=""):
         f'<label class="sco-opt"><input type="radio" name="fmt" value="{esc(k)}"{" checked" if i == 0 else ""}>'
         f'<span>{esc(v)}' + ('<em> — plays in computers and most car stereos</em>' if k == "mp3cd" else "")
         + '</span></label>' for i, (k, v) in enumerate(shop["formats"].items()))
+    song_p = (shop["products"].get("song") or {}).get("price")
+    single = (f'<p class="shop-single">Just want one song? Every song can also be bought on its own for '
+              f'<strong>{_price(song_p)}</strong> and downloaded right away &mdash; look for the '
+              f'Download button on the song&rsquo;s page. <a href="{root}index.html#libSearch">Browse the songs</a></p>'
+              if song_p else "")
     return f"""<section class="shop" id="own" data-shop='{esc(json.dumps(cfg, ensure_ascii=False))}'>
     <div class="shop-label">Own the music</div>
     <p class="shop-lede">Take the songs with you. Every song comes as an MP3 with its album art, ready for your phone, car or computer. New songs join your collection as they are released, and every purchase supports the same work as a gift.</p>
@@ -899,6 +904,7 @@ def render_shop(site, root=""):
       <div class="sco-pp" id="ppButtons"></div>
       <p class="sco-msg" id="scoMsg" role="status" aria-live="polite"></p>
     </div>
+    {single}
     <p class="shop-fine">Prices in Canadian dollars. Pay with PayPal or any credit or debit card &mdash; no PayPal account needed. Already bought? <a href="{root}downloads/">Find your downloads</a>.</p>
     <script src="{vurl(root, "assets/shop.js")}" defer></script>
     </section>"""

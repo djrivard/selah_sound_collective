@@ -446,6 +446,9 @@
 .sco-wait{color:#5a5348;text-align:center;font-size:.85rem;padding:8px 0 12px}
 .sco-msg{margin-top:12px;font-size:.88rem;color:var(--cream-d);text-align:center;min-height:1.2em;line-height:1.5}
 .sco-msg.is-err{color:#eba58f}
+.shop-single{max-width:60ch;margin:20px auto 0;color:var(--cream-d);font-size:.92rem;line-height:1.6}
+.shop-single strong{color:var(--gold-br);font-weight:600}
+.shop-single a{color:var(--gold-br);white-space:nowrap}
 .shop-fine{margin-top:16px;color:var(--cream-dd);font-size:.82rem;line-height:1.6}
 .shop-fine a,.dl-note a{color:var(--gold-br)}
 
