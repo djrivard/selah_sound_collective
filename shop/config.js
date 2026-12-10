@@ -21,7 +21,7 @@ export const CONFIG = {
     },
     "set": {
       "name": "Complete Collection on USB or MP3 discs",
-      "price": 85,
+      "price": 95,
       "covers": "all",
       "physical": true
     },
