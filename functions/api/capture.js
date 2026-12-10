@@ -4,7 +4,7 @@
 // private download key.
 import {
   CONFIG, json, fail, quote, paypal, PayPalError, randomId,
-  readRecord, writeRecord, configured,
+  readRecord, writeRecord, configured, catalog,
 } from "../../shop/lib.js";
 
 function firstCapture(order) {
@@ -42,6 +42,9 @@ export async function onRequestPost({ request, env }) {
   if (amount.currency_code !== CONFIG.currency || Math.abs(Number(amount.value) - q.total) > 0.001) {
     return fail("The order amount does not match the price.", 400);
   }
+
+  const isSong = q.product.covers === "song";
+  if (isSong && !(await catalog(request, env)).songs[format]) return fail("This order is for an unknown song.", 400);
 
   if (q.product.physical) {
     const cc = (((pu.shipping || {}).address || {}).country_code || "").toUpperCase();
@@ -98,7 +101,8 @@ export async function onRequestPost({ request, env }) {
     token,
   };
   await writeRecord(env, `tokens/${token}.json`,
-                    { invoice, product, format: record.format, email: record.email, created: record.created });
+                    { invoice, product, format: record.format, song: isSong ? format : undefined,
+                      email: record.email, created: record.created });
   await writeRecord(env, `orders/${invoice}.json`, record);
   await writeRecord(env, `byorder/${orderID}.json`, { invoice, token });
   return json({ token, invoice });

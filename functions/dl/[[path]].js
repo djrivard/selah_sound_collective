@@ -1,7 +1,7 @@
 // GET /dl/mp3/<slug>?k=KEY   one song
 // GET /dl/zip/<album>?k=KEY  one album as a ZIP
 // Streams the file from private storage after checking the buyer's key.
-import { fail, tokenRecord, testaments, catalog, fileKey, configured } from "../../shop/lib.js";
+import { CONFIG, fail, tokenRecord, testaments, catalog, fileKey, configured } from "../../shop/lib.js";
 
 function disposition(name) {
   const ascii = name.replace(/[^\x20-\x7E]/g, "-").replace(/"/g, "'");
@@ -29,7 +29,9 @@ export async function onRequestGet({ request, env, params }) {
     name = item && item.zipFile;
   }
   if (!item) return fail("Not found.", 404);
-  if (!allowed.includes(item.t)) return fail("This file is not part of your collection.", 403);
+  const single = (CONFIG.products[rec.product] || {}).covers === "song";
+  const ok = single ? kind === "mp3" && id === rec.song : allowed.includes(item.t);
+  if (!ok) return fail("This file is not part of your purchase.", 403);
 
   const obj = await env.AUDIO.get(fileKey(env, path), { range: request.headers });
   if (!obj) return fail("That file is being prepared. Please try again shortly.", 404);

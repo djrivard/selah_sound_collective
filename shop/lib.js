@@ -88,6 +88,10 @@ export async function paypal(env, method, path, body) {
 export function quote(product, format, region) {
   const p = CONFIG.products[product];
   if (!p) return null;
+  if (p.covers === "song") {
+    // single song: `format` carries the song's slug
+    return /^[a-z0-9-]{1,80}$/.test(format || "") ? { product: p, shipping: 0, total: p.price } : null;
+  }
   if (!p.physical) return { product: p, shipping: 0, total: p.price };
   if (!CONFIG.formats[format]) return null;
   const shipping = CONFIG.shipping[region];
@@ -135,7 +139,7 @@ export async function catalog(request, env) {
 // Which testaments a product unlocks.
 export function testaments(product) {
   const p = CONFIG.products[product];
-  if (!p) return [];
+  if (!p || p.covers === "song") return [];
   return p.covers === "all" ? ["ot", "nt"] : [p.covers];
 }
 

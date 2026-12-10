@@ -24,6 +24,11 @@ export const CONFIG = {
       "price": 85,
       "covers": "all",
       "physical": true
+    },
+    "song": {
+      "name": "Single song",
+      "price": 1.5,
+      "covers": "song"
     }
   },
   "formats": {

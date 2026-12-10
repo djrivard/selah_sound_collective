@@ -1,6 +1,6 @@
 // POST /api/order  {product, format?, region?}  ->  {id}
 // Creates a PayPal order at the price set in config (never from the browser).
-import { CONFIG, json, fail, money, quote, invoiceCode, paypal, configured } from "../../shop/lib.js";
+import { CONFIG, json, fail, money, quote, invoiceCode, paypal, configured, catalog } from "../../shop/lib.js";
 
 export async function onRequestPost({ request, env }) {
   if (!configured(env)) return fail("The shop is not switched on yet.", 503);
@@ -16,7 +16,14 @@ export async function onRequestPost({ request, env }) {
 
   const p = q.product;
   const cur = CONFIG.currency;
-  const name = p.physical ? `${p.name} — ${CONFIG.formats[format]}` : `${p.name} (MP3 download)`;
+  let name;
+  if (p.covers === "song") {
+    const song = (await catalog(request, env)).songs[format];
+    if (!song) return fail("Unknown song.");
+    name = `${song.n} — MP3 download`;
+  } else {
+    name = p.physical ? `${p.name} — ${CONFIG.formats[format]}` : `${p.name} (MP3 download)`;
+  }
   const breakdown = { item_total: { currency_code: cur, value: money(p.price) } };
   if (q.shipping) breakdown.shipping = { currency_code: cur, value: money(q.shipping) };
 

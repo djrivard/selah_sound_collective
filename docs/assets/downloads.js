@@ -14,7 +14,9 @@
   }
 
   function unlock(token, info, isNew) {
-    try { localStorage.setItem('selah_dl_k', token); } catch (e) {}
+    var single = info.songs && info.songs.length ? info.songs : null;
+    // Remember the key on this device, but never let a single-song key replace a collection key.
+    try { if (!single || !localStorage.getItem('selah_dl_k')) localStorage.setItem('selah_dl_k', token); } catch (e) {}
     if (qs.get('k') !== token) history.replaceState(null, '', '?k=' + encodeURIComponent(token));
     var link = location.origin + '/downloads/?k=' + encodeURIComponent(token);
     var enc = encodeURIComponent(token);
@@ -24,9 +26,28 @@
     $('dlOwned').hidden = false;
     $('dlInvoice').textContent = info.invoice;
 
-    Array.prototype.forEach.call(document.querySelectorAll('.dl-group, .dl-toc .chip'), function (el) {
-      el.hidden = info.testaments.indexOf(el.getAttribute('data-t')) < 0;
-    });
+    if (single) {
+      // one song: show only its row, no album ZIPs or album list
+      document.querySelector('.dl-toc').hidden = true;
+      Array.prototype.forEach.call(document.querySelectorAll('.dl-group'), function (g) {
+        var any = false;
+        Array.prototype.forEach.call(g.querySelectorAll('.dl-row'), function (row) {
+          var a = row.querySelector('[data-mp3]');
+          var mine = a && single.indexOf(a.getAttribute('data-mp3')) >= 0;
+          row.hidden = !mine;
+          any = any || mine;
+        });
+        g.hidden = !any;
+        var z = g.querySelector('[data-zip]');
+        if (z) z.hidden = true;
+        var sub = g.querySelector('.dlg-sub');
+        if (sub) sub.hidden = true;
+      });
+    } else {
+      Array.prototype.forEach.call(document.querySelectorAll('.dl-group, .dl-toc .chip'), function (el) {
+        el.hidden = info.testaments.indexOf(el.getAttribute('data-t')) < 0;
+      });
+    }
     Array.prototype.forEach.call(document.querySelectorAll('[data-mp3]'), function (a) {
       a.href = '/dl/mp3/' + a.getAttribute('data-mp3') + '?k=' + enc;
       a.setAttribute('download', '');
@@ -44,7 +65,12 @@
       else window.prompt('Copy your link:', link);
     };
 
-    if (isNew) {
+    if (isNew && single) {
+      var ts = $('dlThanks');
+      ts.textContent = 'Thank you! Your download should start in a moment. If it doesn’t, use the MP3 button below.';
+      ts.hidden = false;
+      setTimeout(function () { location.href = '/dl/mp3/' + single[0] + '?k=' + enc; }, 900);
+    } else if (isNew) {
       var t = $('dlThanks');
       t.textContent = info.physical
         ? 'Thank you! Your ' + (info.formatName || 'copy') + ' will be prepared and mailed to the address you gave PayPal. In the meantime, every song is ready to download below.'

@@ -482,3 +482,13 @@
 .dlr-btn::before{content:"\2193\00a0"}
 .dlr-btn:hover{background:rgba(201,164,70,.12)}
 @media(max-width:520px){.dl-row{grid-template-columns:48px 1fr auto;gap:10px}.dlr-size{display:none}.dl-row img,.dlr-noart{width:48px;height:48px}}
+
+/* ---------- BUY ONE SONG (song page) ---------- */
+.buy-song [hidden]{display:none!important}
+.buy-song{display:flex;flex-direction:column;align-items:center;margin-top:1.1rem}
+.buy-song .btn svg{width:16px;height:16px;fill:currentColor}
+.buy-panel{width:100%;max-width:420px;margin-top:14px;padding:18px;border:1px solid rgba(201,164,70,.35);background:rgba(24,20,16,.7);text-align:left}
+.buy-note{text-align:center;color:var(--cream-dd);font-size:.85rem;font-style:italic;margin-bottom:12px}
+.buy-fine{text-align:center;font-size:.8rem;color:var(--cream-dd);margin-top:6px}
+.buy-fine a{color:var(--gold-br)}
+.dl-page .dl-row[hidden]{display:none!important}

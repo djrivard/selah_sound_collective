@@ -310,6 +310,7 @@ def render_song(site, song, root="../"):
     {spotify_cta}
   </div>
   {other_row}
+  {render_buy_song(site, song, root)}
   <div class="share">
     <span class="lab">Share this song</span>
     <div class="share-icons">
@@ -803,9 +804,41 @@ def render_support(site, root=""):
 # download links are Cloudflare Pages Functions in functions/ + shop/.
 # ---------------------------------------------------------------------------
 
+_SHOP_MAN = []
+
+
 def shop_manifest():
-    p = DATA / "shop.json"
-    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+    if not _SHOP_MAN:
+        p = DATA / "shop.json"
+        _SHOP_MAN.append(json.loads(p.read_text(encoding="utf-8")) if p.exists() else None)
+    return _SHOP_MAN[0]
+
+
+def _price(n):
+    return f"${n:.2f}" if n % 1 else f"${n:.0f}"
+
+
+def render_buy_song(site, song, root="../"):
+    """'Download the song for $1.50' under Listen & Share (only when the shop is on)."""
+    shop = site.get("shop") or {}
+    man = shop_manifest()
+    p = (shop.get("products") or {}).get("song")
+    if not (shop.get("enabled") and shop.get("paypalClientId") and man and p
+            and song["slug"] in man["songs"]):
+        return ""
+    cfg = {"clientId": shop["paypalClientId"], "currency": shop.get("currency", "CAD"),
+           "price": p["price"], "slug": song["slug"]}
+    price = _price(p["price"])
+    return f"""<div class="buy-song" id="buySong" data-buy='{esc(json.dumps(cfg))}'>
+    <button class="btn btn-goldline" type="button" id="buyBtn" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg><span>Download the song for {price}</span></button>
+    <div class="buy-panel" id="buyPanel" hidden>
+      <p class="buy-note">MP3 with its album art &middot; {price} {esc(cfg["currency"])} &middot; PayPal or any card</p>
+      <div class="sco-pp" id="buyPP"></div>
+      <p class="sco-msg" id="buyMsg" role="status" aria-live="polite"></p>
+      <p class="buy-fine">Want more of them? <a href="{root}support.html#own">See the full collections</a></p>
+    </div>
+    <script src="{vurl(root, "assets/buysong.js")}" defer></script>
+  </div>"""
 
 
 def _mb(n):
@@ -950,7 +983,8 @@ def write_shop_files(site, songs):
         return
     live = [s for s in songs if s.get("status") == "published"]
     tm = {gid: g["testament"] for gid, g in man["groups"].items()}
-    cat = {"songs": {slug: {"t": tm[v["group"]], "g": v["group"], "file": v["file"]}
+    names = {x["slug"]: (f'{x["title"]} ({x["scripture"]})' if x.get("scripture") else x["title"]) for x in live}
+    cat = {"songs": {slug: {"t": tm[v["group"]], "g": v["group"], "file": v["file"], "n": names.get(slug, slug)}
                      for slug, v in man["songs"].items()},
            "groups": {gid: {"t": g["testament"], "zipFile": g["zipFile"]} for gid, g in man["groups"].items()}}
     (OUT / "downloads").mkdir(exist_ok=True)

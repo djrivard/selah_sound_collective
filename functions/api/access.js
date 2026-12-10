@@ -14,5 +14,6 @@ export async function onRequestGet({ request, env }) {
     formatName: p.physical ? (CONFIG.formats[rec.format] || null) : null,
     invoice: rec.invoice,
     testaments: testaments(rec.product),
+    songs: p.covers === "song" ? [rec.song] : null,
   });
 }
