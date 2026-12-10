@@ -495,3 +495,6 @@
 .buy-song .btn,.dl-keep .btn{background:transparent}
 .buy-song .btn:hover,.dl-keep .btn:hover{background:rgba(201,164,70,.12)}
 /* buy-song button fix, rev 2 */
+.buy-row{display:grid;gap:10px;width:max-content;max-width:100%;margin:0 auto}
+.buy-row .btn{justify-content:center}
+.shop{scroll-margin-top:96px}

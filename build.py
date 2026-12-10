@@ -830,12 +830,14 @@ def render_buy_song(site, song, root="../"):
            "price": p["price"], "slug": song["slug"]}
     price = _price(p["price"])
     return f"""<div class="buy-song" id="buySong" data-buy='{esc(json.dumps(cfg))}'>
-    <button class="btn btn-goldline" type="button" id="buyBtn" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg><span>Download the song for {price}</span></button>
+    <div class="buy-row">
+      <button class="btn btn-goldline" type="button" id="buyBtn" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg><span>Download the song for {price}</span></button>
+      <a class="btn btn-goldline" href="{root}support.html#own"><svg viewBox="0 0 24 24"><path d="M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 5h-3v5.5c0 1.38-1.12 2.5-2.5 2.5S10 13.88 10 12.5s1.12-2.5 2.5-2.5c.57 0 1.08.19 1.5.51V5h4v2zM4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6z"/></svg><span>Download all songs</span></a>
+    </div>
     <div class="buy-panel" id="buyPanel" hidden>
       <p class="buy-note">MP3 with its album art &middot; {price} {esc(cfg["currency"])} &middot; PayPal or any card</p>
       <div class="sco-pp" id="buyPP"></div>
       <p class="sco-msg" id="buyMsg" role="status" aria-live="polite"></p>
-      <p class="buy-fine">Want more of them? <a href="{root}support.html#own">See the full collections</a></p>
     </div>
     <script src="{vurl(root, "assets/buysong.js")}" defer></script>
   </div>"""
