@@ -492,3 +492,5 @@
 .buy-fine{text-align:center;font-size:.8rem;color:var(--cream-dd);margin-top:6px}
 .buy-fine a{color:var(--gold-br)}
 .dl-page .dl-row[hidden]{display:none!important}
+.buy-song .btn,.dl-keep .btn{background:transparent}
+.buy-song .btn:hover,.dl-keep .btn:hover{background:rgba(201,164,70,.12)}
