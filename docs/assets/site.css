@@ -72,9 +72,9 @@
   .section.in{opacity:1;transform:none}
   .section .label{font-family:'Outfit',sans-serif;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-size:.66rem;display:inline-block;margin-bottom:11px}
   .section .label::after{content:"";display:block;width:22px;height:1px;background:rgba(201,164,70,.5);margin-top:6px}
-  .ln{display:block;font-size:clamp(1.02rem,1.5vw,1.12rem);line-height:1.62;color:var(--cream)}
+  .ln{display:block;font-size:clamp(1.02rem,1.5vw,1.12rem);line-height:1.62;color:#F8F2E6;text-shadow:0 1px 12px rgba(0,0,0,.45)}
   /* karaoke sync mode */
-  .cols.syncing .ln{opacity:.34;transition:opacity .45s ease,color .45s ease,text-shadow .45s ease}
+  .cols.syncing .ln{opacity:.55;transition:opacity .45s ease,color .45s ease,text-shadow .45s ease}
   .cols.syncing .ln.active{opacity:1;color:var(--gold-br);text-shadow:0 0 20px rgba(201,164,70,.4)}
 
   .whisper{text-align:center;font-style:italic;color:var(--gold-br);font-size:clamp(1.15rem,2.6vw,1.5rem);margin:clamp(34px,6vw,58px) 0 8px;opacity:0;transform:translateY(16px);transition:opacity 1s,transform 1s}

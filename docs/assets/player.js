@@ -15,7 +15,7 @@
   nbPlay.addEventListener('click',toggle);
   ctaPlay.addEventListener('click',toggle);
 
-  audio.addEventListener('play',function(){setIcons(true);nowbar.classList.add('show');cols.classList.add('syncing');document.getElementById('syncHint').classList.add('on');});
+  audio.addEventListener('play',function(){setIcons(true);nowbar.classList.add('show');if(hasSync){cols.classList.add('syncing');var h=document.getElementById('syncHint');if(h)h.classList.add('on');}});
   audio.addEventListener('pause',function(){setIcons(false);});
   audio.addEventListener('loadedmetadata',function(){tDur.textContent=fmt(audio.duration);});
   audio.addEventListener('timeupdate',function(){var pct=audio.duration?audio.currentTime/audio.duration*100:0;fill.style.width=pct+'%';knob.style.left=pct+'%';tCur.textContent=fmt(audio.currentTime);syncTick();});
@@ -40,10 +40,12 @@
   /* ---------- line-by-line sync (estimated timestamps, scaled to true length) ---------- */
   var cols=document.getElementById('cols');
   var lines=[].slice.call(document.querySelectorAll('.ln'));
+  var hasSync=lines.some(function(l){return l.hasAttribute('data-t');});  // only timed songs dim and highlight
   var scale=1, curIdx=-1, lastScroll=0, lyricsInView=false;
   window.addEventListener('scroll',function(){lastScroll=Date.now();},{passive:true});
   new IntersectionObserver(function(e){lyricsInView=e[0].isIntersecting;},{threshold:.04}).observe(document.querySelector('.lyrics-wrap'));
   function syncTick(){
+    if(!hasSync)return;
     var ct=audio.currentTime, idx=-1;
     for(var i=0;i<lines.length;i++){ if(parseFloat(lines[i].dataset.t)*scale<=ct+0.25) idx=i; else break; }
     if(idx!==curIdx){

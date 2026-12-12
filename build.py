@@ -225,7 +225,8 @@ def render_song(site, song, root="../"):
     cols = column_html(left) + "\n\n" + column_html(right)
 
     synced = any(t is not None for s in song["sections"] for t, _ in s["lines"])
-    hint = "&#9834; Lyrics follow the music" if synced else "&#9834; Synced lyrics coming soon"
+    hint = ('<div class="sync-hint" id="syncHint">&#9834; Lyrics follow the music</div>'
+            if synced else "")
 
     epi = ""
     if song.get("epigraph"):
@@ -294,7 +295,7 @@ def render_song(site, song, root="../"):
     <div class="eyebrow">{esc(song.get("lyricEyebrow","Lyrics"))}</div>
     <h2>{esc(song.get("lyricHeading", title))}</h2>
     <div class="rule"></div>
-    <div class="sync-hint" id="syncHint">{hint}</div>
+    {hint}
   </div>
   <div class="cols" id="cols">
 {cols}
