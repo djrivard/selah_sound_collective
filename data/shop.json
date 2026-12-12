@@ -91,10 +91,10 @@
    "title": "The Prophets",
    "subtitle": "Isaiah – Malachi",
    "testament": "ot",
-   "count": 16,
+   "count": 17,
    "zipFile": "Selah Sound Collective - The Prophets.zip",
-   "sig": "f22fa906f824451f",
-   "zipSize": 106760769
+   "sig": "b2d648fb36b869e6",
+   "zipSize": 113182818
   },
   "gospels": {
    "title": "The Gospels & Acts",
@@ -1532,94 +1532,101 @@
    "size": 5007015,
    "file": "Rise Like Eagles (Isaiah 40) - Selah Sound Collective.mp3"
   },
-  "engraved-in-your-palm": {
+  "ravenous-bird": {
    "group": "prophets",
    "track": 4,
-   "sig": "78c63e6324815908",
+   "sig": "750936a7dd9be89b",
+   "size": 6421822,
+   "file": "Ravenous Bird (Isaiah 46.8-13) - Selah Sound Collective.mp3"
+  },
+  "engraved-in-your-palm": {
+   "group": "prophets",
+   "track": 5,
+   "sig": "bee0cabcc444002e",
    "size": 8407043,
    "file": "Engraved In Your Palm (Isaiah 49.14-16) - Selah Sound Collective.mp3"
   },
   "beauty-from-ashes": {
    "group": "prophets",
-   "track": 5,
-   "sig": "a50d8424ec1d82a0",
+   "track": 6,
+   "sig": "6b9682e7da9c1684",
    "size": 6452714,
    "file": "Beauty From Ashes (Isaiah 61.3) - Selah Sound Collective.mp3"
   },
   "quiet-deceiver": {
    "group": "prophets",
-   "track": 6,
-   "sig": "c41c6f2a57c13be3",
+   "track": 7,
+   "sig": "8e7fd5361c44171f",
    "size": 6064793,
    "file": "Quiet Deceiver (Jeremiah 17.9) - Selah Sound Collective.mp3"
   },
   "letter-to-babylon": {
    "group": "prophets",
-   "track": 7,
-   "sig": "9f50cc4caa0e6407",
+   "track": 8,
+   "sig": "5676a05736c794c0",
    "size": 7122766,
    "file": "Letter to Babylon (Jeremiah 29.11-14) - Selah Sound Collective.mp3"
   },
   "lamentation-for-the-bright-one": {
    "group": "prophets",
-   "track": 8,
-   "sig": "2f77b9b6f6b1659d",
+   "track": 9,
+   "sig": "8cf062edd74078ab",
    "size": 7283542,
    "file": "Lamentation For The Bright One (Ezekiel 28.12-19) - Selah Sound Collective.mp3"
   },
   "breath-from-dust": {
    "group": "prophets",
-   "track": 9,
-   "sig": "40ac876b7cd4ddd2",
-   "size": 5652577,
+   "track": 10,
+   "sig": "a918658557ef5c43",
+   "size": 5652578,
    "file": "Breath From Dust (Ezekiel 37) - Selah Sound Collective.mp3"
   },
   "even-if-not": {
    "group": "prophets",
-   "track": 10,
-   "sig": "f219b0bb6eaded87",
+   "track": 11,
+   "sig": "da85870d69756f4e",
    "size": 4915944,
    "file": "Even If Not... (Daniel 3.17-18) - Selah Sound Collective.mp3"
   },
   "open-wide-the-window": {
    "group": "prophets",
-   "track": 11,
-   "sig": "60ffe03e1e0d78c6",
+   "track": 12,
+   "sig": "b8e6da6397c63127",
    "size": 6490614,
    "file": "Open Wide The Window (Dan.6.10-14) - Selah Sound Collective.mp3"
   },
   "out-of-the-belly-of-hell": {
    "group": "prophets",
-   "track": 12,
-   "sig": "14d14f65595cae19",
+   "track": 13,
+   "sig": "6932bbfd0859e911",
    "size": 7426483,
    "file": "Out Of The Belly Of Hell (Jonah 2) - Selah Sound Collective.mp3"
   },
   "in-that-day": {
    "group": "prophets",
-   "track": 13,
-   "sig": "1b23184b7bd18d3c",
+   "track": 14,
+   "sig": "c484d1efc4b3edc5",
    "size": 6489913,
    "file": "In That Day (Micah 4) - Selah Sound Collective.mp3"
   },
   "yet-i-will-rejoice": {
    "group": "prophets",
-   "track": 14,
-   "sig": "dbd28346a8262998",
+   "track": 15,
+   "sig": "6e5ae00af45f1080",
    "size": 5814879,
    "file": "Yet, I Will Rejoice (Habakkuk) - Selah Sound Collective.mp3"
   },
   "in-one-day": {
    "group": "prophets",
-   "track": 15,
-   "sig": "bb6350a6fa5835e2",
+   "track": 16,
+   "sig": "0bea045cd2aaf8dc",
    "size": 8801451,
    "file": "In One Day (Zechariah 3) - Selah Sound Collective.mp3"
   },
   "turn-the-hearts": {
    "group": "prophets",
-   "track": 16,
-   "sig": "b0271a4543cd8379",
+   "track": 17,
+   "sig": "624998714fccab0d",
    "size": 5318519,
    "file": "Turn The Hearts (Malachi 4.1-6) - Selah Sound Collective.mp3"
   },
