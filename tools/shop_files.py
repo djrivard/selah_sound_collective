@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build the paid-download files: tagged MP3s and one ZIP per album group.
 
-    CF_ACCOUNT=.. CF_ACCESS_KEY=.. CF_TOKEN=.. DL_PREFIX=.. python3 tools/shop_files.py [--force]
+    SSC_UPLOAD_SECRET=.. python3 tools/shop_files.py [--force]
+    (or CF_ACCOUNT=.. CF_ACCESS_KEY=.. CF_TOKEN=.. DL_PREFIX=.. for direct R2 access; see tools/storage.py)
 
 Each published song gets a download copy with its title, artist, album, track
 number and cover art built in, so it shows properly in music apps. Songs are
@@ -17,7 +18,9 @@ Only songs whose details changed since the last run are redone, and only the
 ZIPs that contain them. The record of what was built is data/shop.json (no
 secrets in it), which build.py reads to make the downloads page.
 
-Needs: Pillow, boto3, ffmpeg. Not needed by build.py itself.
+Source audio is read from the public audio address, so a fresh workspace can
+rebuild any file it needs. Needs: Pillow, requests, ffmpeg (boto3 only for
+direct R2 access). Not needed by build.py itself.
 """
 import concurrent.futures as cf
 import hashlib
@@ -32,6 +35,8 @@ import zipfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from build import OT_BOOKS, NT_BOOKS, canon_key, scripture_pos  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools"))
+from storage import storage, fetch_public  # noqa: E402
 
 DATA = ROOT / "data"
 COVERS = ROOT / "src" / "covers"
@@ -103,17 +108,6 @@ def display_title(song):
     return f"{song['title']} ({sc})" if sc else song["title"]
 
 
-def client():
-    import boto3
-    from botocore.config import Config
-    e = os.environ
-    return boto3.client(
-        "s3", endpoint_url=f"https://{e['CF_ACCOUNT']}.r2.cloudflarestorage.com",
-        aws_access_key_id=e["CF_ACCESS_KEY"],
-        aws_secret_access_key=hashlib.sha256(e["CF_TOKEN"].encode()).hexdigest(),
-        config=Config(signature_version="s3v4", retries={"max_attempts": 6}), region_name="auto")
-
-
 def cover_for(song):
     from PIL import Image
     src = COVERS / (song.get("cover") or "")
@@ -155,7 +149,6 @@ def main():
     print(f"thumbnails made: {make_thumbs(songs)}")
     if "--thumbs-only" in sys.argv:
         return
-    prefix = os.environ["DL_PREFIX"].strip("/")
 
     manifest_path = DATA / "shop.json"
     old = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
@@ -177,15 +170,15 @@ def main():
     todo = [p for slug, p in plan.items() if force or old_songs.get(slug, {}).get("sig") != p["sig"]]
     print(f"songs: {len(plan)} | to (re)build: {len(todo)}")
 
-    s3 = client()
+    store = storage()
     (CACHE / "src").mkdir(parents=True, exist_ok=True)
     (CACHE / "tagged").mkdir(parents=True, exist_ok=True)
 
-    def build_one(p):
+    def tag_local(p):
         s, g, n = p["song"], p["group"], p["track"]
         src = CACHE / "src" / s["audio"]
         if not src.exists():
-            s3.download_file(BUCKET, s["audio"], str(src))
+            fetch_public(s["audio"], src)
         out = CACHE / "tagged" / f"{s['slug']}.mp3"
         art = cover_for(s)
         cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(src)]
@@ -201,9 +194,12 @@ def main():
                 "-metadata", f"comment={(s.get('scripture') or '').strip()} — selahsoundcollective.com",
                 str(out)]
         subprocess.run(cmd, check=True)
-        s3.upload_file(str(out), BUCKET, f"{prefix}/mp3/{s['slug']}.mp3",
-                       ExtraArgs={"ContentType": "audio/mpeg"})
-        return s["slug"], out.stat().st_size
+        return out
+
+    def build_one(p):
+        out = tag_local(p)
+        store.put(out, f"dl/mp3/{p['song']['slug']}.mp3")
+        return p["song"]["slug"], out.stat().st_size
 
     sizes = {slug: v.get("size") for slug, v in old_songs.items()}
     with cf.ThreadPoolExecutor(6) as ex:
@@ -230,10 +226,9 @@ def main():
                     s = p["song"]
                     f = CACHE / "tagged" / f"{s['slug']}.mp3"
                     if not f.exists():
-                        s3.download_file(BUCKET, f"{prefix}/mp3/{s['slug']}.mp3", str(f))
+                        tag_local(p)   # same inputs, same file as the one already stored
                     z.write(f, f"{folder}/{p['track']:02d} {safe(display_title(s))}.mp3")
-            s3.upload_file(str(zpath), BUCKET, f"{prefix}/zip/{g}.zip",
-                           ExtraArgs={"ContentType": "application/zip"})
+            store.put(zpath, f"dl/zip/{g}.zip")
             entry["zipSize"] = zpath.stat().st_size
             zpath.unlink()
             print(f"  zip {g}: {len(items)} songs, {entry['zipSize'] / 1e6:.0f} MB", flush=True)
