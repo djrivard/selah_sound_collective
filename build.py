@@ -861,15 +861,17 @@ def render_shop(site, root=""):
     discs = max(1, -(-size // 680_000_000))
     pr = {k: v["price"] for k, v in shop["products"].items()}
     ship = shop["shipping"]
+    book = shop.get("book") if "book" in shop["products"] else None
     cards = [
         ("ot", "Old Testament Collection", f"${pr['ot']}", f"{ot} songs",
          "Genesis to Malachi, with all 150 psalms", ""),
         ("nt", "New Testament Collection", f"${pr['nt']}", f"{nt} songs",
          "Matthew to Revelation, plus songs drawn from across Scripture", ""),
         ("all", "Complete Collection", f"${pr['all']}", f"All {total} songs",
-         "Every song, Old and New Testament", "Best value"),
+         "Every song, Old and New Testament" + (", plus The Book of Lyrics" if book else ""), "Best value"),
         ("set", "On USB or MP3 Discs", f"${pr['set']}", f"All {total} songs, mailed to you",
-         f"A USB stick or {discs} MP3 discs, with the downloads included", ""),
+         f"A USB stick or {discs} MP3 discs, with the downloads"
+         + (" and The Book of Lyrics included" if book else " included"), ""),
     ]
     html_cards = "".join(
         f'<button type="button" class="shop-card" data-product="{k}" aria-pressed="false">'
@@ -878,6 +880,17 @@ def render_shop(site, root=""):
         + ('<small> + shipping</small>' if k == "set" else "")
         + f'</span><span class="sc-count">{esc(count)}</span><span class="sc-desc">{esc(desc)}</span></button>'
         for k, name, price, count, desc, badge in cards)
+    if book:
+        html_cards += (
+            '<button type="button" class="shop-card shop-card-book" data-product="book" aria-pressed="false">'
+            f'<img class="scb-art" src="{vurl(root, "assets/book-of-lyrics.jpg")}" alt="" width="260" height="390" loading="lazy">'
+            '<span class="scb-text">'
+            f'<span class="sc-name">{esc(book["title"])}</span>'
+            f'<span class="sc-price">{_price(pr["book"])}</span>'
+            f'<span class="sc-count">The lyrics of every song &middot; {book["pages"]} pages</span>'
+            f'<span class="sc-desc">All {total} songs with their cover art and scripture, in the order of the Bible. '
+            'You get two files: a PDF to print or read on any device, and an EPUB for Kindle and other e-readers.</span>'
+            '</span></button>')
     cfg = {"clientId": shop["paypalClientId"], "currency": shop.get("currency", "CAD"),
            "products": shop["products"], "formats": shop["formats"], "shipping": ship}
     fmt_opts = "".join(
@@ -889,9 +902,10 @@ def render_shop(site, root=""):
               f'<strong>{_price(song_p)}</strong> and downloaded right away &mdash; look for the '
               f'Download button on the song&rsquo;s page. <a href="{root}index.html#libSearch">Browse the songs</a></p>'
               if song_p else "")
+    book_lede = ", and the words to every song are gathered in The Book of Lyrics" if book else ""
     return f"""<section class="shop" id="own" data-shop='{esc(json.dumps(cfg, ensure_ascii=False))}'>
     <div class="shop-label">Own the music</div>
-    <p class="shop-lede">Take the songs with you. Every song comes as an MP3 with its album art, ready for your phone, car or computer. New songs join your collection as they are released, and every purchase supports the same work as a gift.</p>
+    <p class="shop-lede">Take the songs with you. Every song comes as an MP3 with its album art, ready for your phone, car or computer{book_lede}. New songs join your collection as they are released, and every purchase supports the same work as a gift.</p>
     <div class="shop-cards">{html_cards}</div>
     <div class="shop-checkout" id="shopCheckout" hidden>
       <div class="sco-head"><span class="sco-name" id="scoName"></span><span class="sco-total" id="scoTotal"></span></div>
@@ -938,6 +952,21 @@ def render_downloads(site, songs, man, root="../"):
             f'<div class="dlg-sub">{esc(g["subtitle"])} &middot; {g["count"]} song{"s" if g["count"] != 1 else ""}</div></div>'
             f'<a class="btn btn-goldline dlg-zip" data-zip="{gid}"><span>Whole album &middot; ZIP {_mb(g.get("zipSize"))}</span></a></div>'
             f'<ol class="dl-list">{"".join(rows)}</ol></section>')
+    book = (site.get("shop") or {}).get("book")
+    book_html = ""
+    if book and "book" in site["shop"]["products"]:
+        f = book["files"]
+        book_html = (
+            '<section class="dl-group dl-book" id="dlBook" hidden>'
+            f'<img class="dlb-art" src="{vurl(root, "assets/book-of-lyrics.jpg")}" alt="" width="130" height="195" loading="lazy">'
+            f'<div class="dlb-text"><h2>{esc(book["title"])}</h2>'
+            f'<div class="dlg-sub">The lyrics of every song &middot; {book["pages"]} pages'
+            '<span id="dlBookInc"> &middot; included with your collection</span></div>'
+            '<div class="dlb-btns">'
+            f'<a class="btn btn-goldline dlg-zip" data-book="pdf"><span>PDF &middot; {_mb(f["pdf"]["size"])}</span></a>'
+            f'<a class="btn btn-goldline dlg-zip" data-book="epub"><span>EPUB &middot; {_mb(f["epub"]["size"])}</span></a></div>'
+            '<p class="dlb-note">The PDF is laid out for printing and reads well on any screen. The EPUB is for e-readers: '
+            'for a Kindle, send it to your device with Amazon&rsquo;s Send to Kindle.</p></div></section>')
     desc = "Your Selah Sound Collective downloads."
     h = head(site, f"Your Downloads — {site['siteName']}", desc, root, robots="noindex, nofollow")
     body = f"""<body>
@@ -963,10 +992,11 @@ def render_downloads(site, songs, man, root="../"):
   <div class="dl-owned" id="dlOwned" hidden>
     <div class="dl-thanks" id="dlThanks" hidden></div>
     <div class="dl-keep">
-      <p><strong>Keep this page.</strong> It is your private link to your songs &mdash; bookmark it, or email it to yourself. Order number: <b id="dlInvoice"></b></p>
+      <p><strong>Keep this page.</strong> It is your private link to your downloads &mdash; bookmark it, or email it to yourself. Order number: <b id="dlInvoice"></b></p>
       <div class="cta-row"><button class="btn btn-goldline" type="button" id="dlCopy"><span>Copy my link</span></button><a class="btn btn-goldline" id="dlMail"><span>Email me the link</span></a></div>
     </div>
     <nav class="dl-toc">{"".join(toc)}</nav>
+    {book_html}
     {"".join(sections)}
   </div>
 </main>
@@ -982,7 +1012,8 @@ def write_shop_files(site, songs):
     # shop/config.js — what the Functions charge, straight from site.json
     cfg = {"paypalClientId": shop.get("paypalClientId", ""), "paypalEnv": shop.get("paypalEnv", "live"),
            "currency": shop.get("currency", "CAD"), "products": shop.get("products", {}),
-           "formats": shop.get("formats", {}), "shipping": shop.get("shipping", {})}
+           "formats": shop.get("formats", {}), "shipping": shop.get("shipping", {}),
+           "book": shop.get("book") or None}
     (ROOT / "shop").mkdir(exist_ok=True)
     (ROOT / "shop" / "config.js").write_text(
         "// Written by build.py from data/site.json (\"shop\"). Edit prices there, not here.\n"

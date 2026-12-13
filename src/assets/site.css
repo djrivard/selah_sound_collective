@@ -433,6 +433,17 @@
 .sc-price small{font-family:'Lora',serif;font-size:.78rem;color:var(--cream-dd)}
 .sc-count{font-weight:600;font-size:.9rem;color:var(--cream)}
 .sc-desc{font-style:italic;font-size:.8rem;color:var(--cream-dd);line-height:1.45}
+.shop-card-book{grid-column:1/-1;flex-direction:row;justify-content:center;gap:26px;padding:20px 26px;text-align:left}
+.scb-art{width:104px;height:auto;flex:none;border:1px solid rgba(201,164,70,.45);box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.scb-text{display:flex;flex-direction:column;gap:5px;max-width:52ch}
+.shop-card-book .sc-price{font-size:1.8rem}
+@media(max-width:480px){.shop-card-book{flex-direction:column;text-align:center;gap:14px;padding:22px 14px 20px}.scb-text{align-items:center}}
+.dl-book{display:flex;gap:22px;align-items:flex-start;border:1px solid rgba(201,164,70,.3);background:rgba(33,26,18,.45);padding:20px 22px}
+.dlb-art{width:112px;height:auto;flex:none;border:1px solid rgba(201,164,70,.45)}
+.dlb-text h2{font-family:'Gloock',serif;font-weight:400;font-size:1.6rem;color:var(--cream)}
+.dlb-btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 10px}
+.dlb-note{font-size:.84rem;color:var(--cream-dd);line-height:1.55}
+@media(max-width:520px){.dl-book{flex-direction:column;align-items:center;text-align:center}.dlb-btns{justify-content:center}}
 .shop-checkout{max-width:470px;margin:22px auto 0;padding:22px;border:1px solid rgba(201,164,70,.35);background:rgba(24,20,16,.65);text-align:left}
 .sco-head{display:flex;flex-direction:column;gap:4px;text-align:center;margin-bottom:16px}
 .sco-name{font-family:'Outfit',sans-serif;font-weight:600;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}

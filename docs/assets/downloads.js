@@ -55,6 +55,18 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-zip]'), function (a) {
       a.href = '/dl/zip/' + a.getAttribute('data-zip') + '?k=' + enc;
     });
+    // The Book of Lyrics: on its own, or included with the Complete Collection
+    var book = $('dlBook');
+    var bookOnly = !!info.book && !single && !info.testaments.length;
+    if (book) {
+      book.hidden = !info.book;
+      Array.prototype.forEach.call(book.querySelectorAll('[data-book]'), function (a) {
+        a.href = '/dl/book/' + a.getAttribute('data-book') + '?k=' + enc;
+      });
+      var inc = $('dlBookInc');
+      if (inc) inc.hidden = bookOnly;
+    }
+    if (bookOnly) document.querySelector('.dl-toc').hidden = true;
 
     $('dlMail').href = 'mailto:?subject=' + encodeURIComponent('My Selah Sound Collective downloads') +
       '&body=' + encodeURIComponent('My private download link (' + info.productName + ', order ' + info.invoice + '):\n\n' + link + '\n');
@@ -70,11 +82,15 @@
       ts.textContent = 'Thank you! Your download should start in a moment. If it doesn’t, use the MP3 button below.';
       ts.hidden = false;
       setTimeout(function () { location.href = '/dl/mp3/' + single[0] + '?k=' + enc; }, 900);
+    } else if (isNew && bookOnly) {
+      var tb = $('dlThanks');
+      tb.textContent = 'Thank you! Your Book of Lyrics is ready below, as a PDF and as an EPUB. Your purchase supports God’s Work and helps send kids to camp.';
+      tb.hidden = false;
     } else if (isNew) {
       var t = $('dlThanks');
       t.textContent = info.physical
-        ? 'Thank you! Your ' + (info.formatName || 'copy') + ' will be prepared and mailed to the address you gave PayPal. In the meantime, every song is ready to download below.'
-        : 'Thank you! Your songs are ready below. Your purchase supports God’s Work and helps send kids to camp.';
+        ? 'Thank you! Your ' + (info.formatName || 'copy') + ' will be prepared and mailed to the address you gave PayPal. In the meantime, every song' + (info.book ? ' and The Book of Lyrics are' : ' is') + ' ready to download below.'
+        : 'Thank you! Your songs' + (info.book ? ' and The Book of Lyrics' : '') + ' are ready below. Your purchase supports God’s Work and helps send kids to camp.';
       t.hidden = false;
     }
   }

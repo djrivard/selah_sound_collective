@@ -22,7 +22,8 @@ export async function onRequestPost({ request, env }) {
     if (!song) return fail("Unknown song.");
     name = `${song.n} — MP3 download`;
   } else {
-    name = p.physical ? `${p.name} — ${CONFIG.formats[format]}` : `${p.name} (MP3 download)`;
+    name = p.physical ? `${p.name} — ${CONFIG.formats[format]}`
+      : p.covers === "book" ? `${p.name} (PDF + EPUB download)` : `${p.name} (MP3 download)`;
   }
   const breakdown = { item_total: { currency_code: cur, value: money(p.price) } };
   if (q.shipping) breakdown.shipping = { currency_code: cur, value: money(q.shipping) };

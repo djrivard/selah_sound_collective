@@ -25,6 +25,11 @@ export const CONFIG = {
       "covers": "all",
       "physical": true
     },
+    "book": {
+      "name": "The Book of Lyrics",
+      "price": 10,
+      "covers": "book"
+    },
     "song": {
       "name": "Single song",
       "price": 1.5,
@@ -38,5 +43,21 @@ export const CONFIG = {
   "shipping": {
     "ca": 15,
     "intl": 25
+  },
+  "book": {
+    "title": "The Book of Lyrics",
+    "pages": 282,
+    "files": {
+      "pdf": {
+        "key": "selah-book-of-lyrics.pdf",
+        "file": "Selah Sound Collective - The Book of Lyrics.pdf",
+        "size": 20476675
+      },
+      "epub": {
+        "key": "selah-book-of-lyrics.epub",
+        "file": "Selah Sound Collective - The Book of Lyrics.epub",
+        "size": 15412931
+      }
+    }
   }
 };

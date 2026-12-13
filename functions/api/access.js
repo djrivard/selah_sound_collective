@@ -1,5 +1,5 @@
 // GET /api/access?k=KEY  ->  what this download key unlocks
-import { CONFIG, json, fail, tokenRecord, testaments, configured } from "../../shop/lib.js";
+import { CONFIG, json, fail, tokenRecord, testaments, hasBook, configured } from "../../shop/lib.js";
 
 export async function onRequestGet({ request, env }) {
   if (!configured(env)) return fail("The shop is not switched on yet.", 503);
@@ -14,6 +14,7 @@ export async function onRequestGet({ request, env }) {
     formatName: p.physical ? (CONFIG.formats[rec.format] || null) : null,
     invoice: rec.invoice,
     testaments: testaments(rec.product),
+    book: hasBook(rec.product),
     songs: p.covers === "song" ? [rec.song] : null,
   });
 }

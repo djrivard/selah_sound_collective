@@ -10,6 +10,7 @@
 //   <slug>.mp3          public streaming audio; never overwrites an existing file
 //   dl/mp3/<slug>.mp3   tagged download copy in the private folder (may replace)
 //   dl/zip/<album>.zip  album ZIP in the private folder (may replace)
+//   dl/book/<name>.pdf|.epub  The Book of Lyrics in the private folder (may replace)
 //
 // Requests (header x-upload-auth: <password>):
 //   GET  ?key=K&op=head                 -> {exists, size}
@@ -23,7 +24,8 @@ import { json, fail, fileKey } from "../../shop/lib.js";
 const UPLOAD_KEY = "068a889100dd259bd4db1473f7240f4019683b72927fc065880ad68a0cbbdc87";
 
 const PUBLIC_MP3 = /^[a-z0-9][a-z0-9-]{0,79}\.mp3$/;
-const PRIVATE = /^dl\/(mp3\/[a-z0-9][a-z0-9-]{0,79}\.mp3|zip\/[a-z0-9-]{1,40}\.zip)$/;
+const PRIVATE = /^dl\/(mp3\/[a-z0-9][a-z0-9-]{0,79}\.mp3|zip\/[a-z0-9-]{1,40}\.zip|book\/[a-z0-9][a-z0-9-]{0,59}\.(pdf|epub))$/;
+const TYPES = { mp3: "audio/mpeg", zip: "application/zip", pdf: "application/pdf", epub: "application/epub+zip" };
 
 async function sha256hex(text) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
@@ -43,7 +45,7 @@ function target(env, rel) {
     return {
       key: fileKey(env, rel.slice(3)),
       overwrite: true,
-      type: rel.endsWith(".zip") ? "application/zip" : "audio/mpeg",
+      type: TYPES[rel.split(".").pop()],
     };
   }
   return null;

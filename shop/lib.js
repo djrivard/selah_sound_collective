@@ -139,8 +139,15 @@ export async function catalog(request, env) {
 // Which testaments a product unlocks.
 export function testaments(product) {
   const p = CONFIG.products[product];
-  if (!p || p.covers === "song") return [];
+  if (!p || p.covers === "song" || p.covers === "book") return [];
   return p.covers === "all" ? ["ot", "nt"] : [p.covers];
+}
+
+// Whether a product includes The Book of Lyrics (PDF + EPUB): the book on its
+// own, and the Complete Collection in both forms.
+export function hasBook(product) {
+  const p = CONFIG.products[product];
+  return Boolean(p && CONFIG.book && (p.covers === "book" || p.covers === "all"));
 }
 
 export async function tokenRecord(env, token) {

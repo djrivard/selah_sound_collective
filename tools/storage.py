@@ -9,6 +9,7 @@ Keys are written the same way for both:
   "<slug>.mp3"          public streaming audio (the route never overwrites these)
   "dl/mp3/<slug>.mp3"   private download copy ("dl/" = the private folder)
   "dl/zip/<album>.zip"  private album ZIP
+  "dl/book/<name>.pdf|.epub"  The Book of Lyrics (private)
 
     python3 tools/storage.py put <local file> <key>
     python3 tools/storage.py head <key>
@@ -26,7 +27,8 @@ SINGLE_MAX = 90 * 1024 * 1024   # larger files go up in parts
 
 
 def _type(key):
-    return "application/zip" if key.endswith(".zip") else "audio/mpeg"
+    return {"zip": "application/zip", "pdf": "application/pdf",
+            "epub": "application/epub+zip"}.get(key.rsplit(".", 1)[-1], "audio/mpeg")
 
 
 class RouteStorage:

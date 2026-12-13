@@ -1,7 +1,10 @@
 // GET /dl/mp3/<slug>?k=KEY   one song
 // GET /dl/zip/<album>?k=KEY  one album as a ZIP
+// GET /dl/book/<pdf|epub>?k=KEY  The Book of Lyrics
 // Streams the file from private storage after checking the buyer's key.
-import { CONFIG, fail, tokenRecord, testaments, catalog, fileKey, configured } from "../../shop/lib.js";
+import { CONFIG, fail, tokenRecord, testaments, hasBook, catalog, fileKey, configured } from "../../shop/lib.js";
+
+const TYPES = { mp3: "audio/mpeg", zip: "application/zip", pdf: "application/pdf", epub: "application/epub+zip" };
 
 function disposition(name) {
   const ascii = name.replace(/[^\x20-\x7E]/g, "-").replace(/"/g, "'");
@@ -11,14 +14,20 @@ function disposition(name) {
 export async function onRequestGet({ request, env, params }) {
   if (!configured(env)) return fail("The shop is not switched on yet.", 503);
   const [kind, id] = params.path || [];
-  if (!["mp3", "zip"].includes(kind) || !id || !/^[a-z0-9-]+$/.test(id)) return fail("Not found.", 404);
+  if (!["mp3", "zip", "book"].includes(kind) || !id || !/^[a-z0-9-]+$/.test(id)) return fail("Not found.", 404);
 
   const rec = await tokenRecord(env, new URL(request.url).searchParams.get("k"));
   if (!rec || rec.revoked) return fail("That download link is not valid.", 403);
   const allowed = testaments(rec.product);
 
+  let item, path, name, type = TYPES[kind];
+  if (kind === "book") {
+    const file = CONFIG.book && CONFIG.book.files[id];
+    if (!file) return fail("Not found.", 404);
+    if (!hasBook(rec.product)) return fail("This file is not part of your purchase.", 403);
+    return send(request, env, `book/${file.key}`, file.file, TYPES[id]);
+  }
   const cat = await catalog(request, env);
-  let item, path, name;
   if (kind === "mp3") {
     item = cat.songs[id];
     path = `mp3/${id}.mp3`;
@@ -32,12 +41,15 @@ export async function onRequestGet({ request, env, params }) {
   const single = (CONFIG.products[rec.product] || {}).covers === "song";
   const ok = single ? kind === "mp3" && id === rec.song : allowed.includes(item.t);
   if (!ok) return fail("This file is not part of your purchase.", 403);
+  return send(request, env, path, name, type);
+}
 
+async function send(request, env, path, name, type) {
   const obj = await env.AUDIO.get(fileKey(env, path), { range: request.headers });
   if (!obj) return fail("That file is being prepared. Please try again shortly.", 404);
 
   const headers = new Headers();
-  headers.set("content-type", kind === "mp3" ? "audio/mpeg" : "application/zip");
+  headers.set("content-type", type);
   headers.set("content-disposition", disposition(name));
   headers.set("cache-control", "private, no-store");
   headers.set("accept-ranges", "bytes");
