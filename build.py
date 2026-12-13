@@ -1009,7 +1009,7 @@ def render_downloads(site, songs, man, root="../"):
       <a class="btn btn-goldline dlg-zip" href="{lic}" target="_blank" rel="noopener"><span>Read the full license &middot; PDF</span></a>
       <p class="dll-fine">This is a summary. The PDF is the agreement.</p>
     </section>""" if lic else ""
-    mail = '<a href="mailto:selahsoundcollective@gmail.com">selahsoundcollective@gmail.com</a>'
+    mail = '<a href="mailto:hello@selahsoundcollective.com">hello@selahsoundcollective.com</a>'
     if lic:
         book_note = ('<span id="dlTermsBookNote"> The Book of Lyrics is not part of the music license and is for '
                      'the purchaser only.</span>' if book_html else "")

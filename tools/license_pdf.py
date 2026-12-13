@@ -34,7 +34,7 @@ VERSION = "1.0"
 EFFECTIVE = "December 13, 2026"
 BRAND = "Selah Sound Collective"
 SITE = "selahsoundcollective.com"
-EMAIL = "selahsoundcollective@gmail.com"
+EMAIL = "hello@selahsoundcollective.com"
 
 INK = HexColor("#181410")
 SOFT = HexColor("#4a4238")
