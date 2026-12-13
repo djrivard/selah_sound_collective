@@ -848,6 +848,9 @@ def render_buy_song(site, song, root="../"):
     cfg = {"clientId": shop["paypalClientId"], "currency": shop.get("currency", "CAD"),
            "price": p["price"], "slug": song["slug"]}
     price = _price(p["price"])
+    lic = license_url(root)
+    agree = (f'<p class="sco-agree">By purchasing, you agree to the '
+             f'<a href="{lic}" target="_blank" rel="noopener">Selah Music License</a>.</p>' if lic else "")
     return f"""<div class="buy-song" id="buySong" data-buy='{esc(json.dumps(cfg))}'>
     <div class="buy-row">
       <button class="btn btn-goldline" type="button" id="buyBtn" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg><span>Download the song for {price}</span></button>
@@ -855,6 +858,7 @@ def render_buy_song(site, song, root="../"):
     </div>
     <div class="buy-panel" id="buyPanel" hidden>
       <p class="buy-note">MP3 with its album art &middot; {price} {esc(cfg["currency"])} &middot; PayPal or any card</p>
+      {agree}
       <div class="sco-pp" id="buyPP"></div>
       <p class="sco-msg" id="buyMsg" role="status" aria-live="polite"></p>
     </div>
