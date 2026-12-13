@@ -823,7 +823,9 @@ LICENSE_PDF = "license/selah-music-license.pdf"
 
 
 def license_url(root):
-    return f"{root}{LICENSE_PDF}" if (SRC / LICENSE_PDF).exists() else ""
+    # versioned like the other assets: browsers keep a PDF for hours, so a revised
+    # license must arrive at a new address or people keep seeing the old one
+    return vurl(root, LICENSE_PDF) if (SRC / LICENSE_PDF).exists() else ""
 
 
 def shop_manifest():
