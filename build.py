@@ -706,6 +706,9 @@ def render_about(site, root=""):
       <a class="btn btn-play" href="{root}index.html?book=Psalms"><svg viewBox="0 0 24 24" width="12" height="12"><path d="M8 5v14l11-7z"/></svg><span>Start with the Psalms</span></a>
       <a class="btn btn-goldline" href="{root}index.html"><span>Browse all songs</span></a>
     </div>
+    <div class="cta-row" style="justify-content:center;margin-top:14px">
+      <a class="btn btn-goldline" href="{root}support.html"><span>Help Support This Work</span></a>
+    </div>
     </div>"""
     return content_page(site, root, "about", "The Project", "About the Selah Project", site.get("tagline", ""), inner, "about.html")
 
