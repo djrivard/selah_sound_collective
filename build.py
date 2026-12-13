@@ -1009,6 +1009,7 @@ def render_downloads(site, songs, man, root="../"):
     <nav class="dl-toc">{"".join(toc)}</nav>
     {book_html}
     {"".join(sections)}
+    <p class="dl-terms">These music files{" and The Book of Lyrics" if book_html else ""} are for the purchaser only. Please do not send, share or distribute them without the explicit consent of Selah Sound Collective. For permission or any question, write to <a href="mailto:selahsoundcollective@gmail.com">selahsoundcollective@gmail.com</a>.</p>
   </div>
 </main>
 {footer(site, root)}
