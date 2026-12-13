@@ -96,4 +96,14 @@
     ctx.strokeStyle='rgba(224,189,99,'+(.4+.45*lvl)+')';ctx.lineWidth=1.6;ctx.shadowColor='rgba(201,164,70,.9)';ctx.shadowBlur=8+10*lvl;ctx.stroke();ctx.shadowBlur=0;
   }
   draw();
+
+  // Arriving from "Play the Next Song": start playing straight away where the
+  // browser allows it; otherwise the Play button simply waits for a tap.
+  try{
+    var q=new URLSearchParams(location.search);
+    if(q.get('play')==='1'){
+      history.replaceState(null,'',location.pathname+location.hash);
+      var ap=audio.play();if(ap&&ap.catch)ap.catch(function(){});
+    }
+  }catch(e){}
 })();

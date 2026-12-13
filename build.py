@@ -208,12 +208,18 @@ def song_seo(site, song, canonical):
     return title, desc, ld
 
 
-def render_song(site, song, root="../"):
+def render_song(site, song, root="../", nxt=None):
     cover = song["cover"]
     title = song["title"]
     full_title = f'{title} \u2014 {site["siteName"]}'
     base = site.get("baseUrl", "").rstrip("/")
     canonical = f"{base}/songs/{song['slug']}.html" if base else None
+    next_song = ""
+    if nxt and nxt["slug"] != song["slug"]:
+        nref = f' &middot; {esc(nxt["scripture"])}' if nxt.get("scripture") else ""
+        next_song = (f'<div class="next-song"><a class="btn btn-goldline" href="{esc(nxt["slug"])}.html?play=1" rel="next">'
+                     '<span>Play the Next Song</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14l9-7zM16 5h2.5v14H16z"/></svg></a>'
+                     f'<span class="ns-title">Next: {esc(nxt["title"])}{nref}</span></div>')
     og_image = f"{base}/covers/{cover}" if base else None
     cover_rel = "covers/" + cover
     cover_style = f"<style>:root{{--cover:url('{vurl(root, cover_rel)}')}}</style>"
@@ -312,6 +318,7 @@ def render_song(site, song, root="../"):
   </div>
   {other_row}
   {render_buy_song(site, song, root)}
+  {next_song}
   <div class="share">
     <span class="lab">Share this song</span>
     <div class="share-icons">
@@ -1148,9 +1155,12 @@ def main():
 
     built = 0
     wanted = set()
+    pub_order = [s for s in songs if s.get("status") == "published"]   # Genesis -> Revelation, as on the home page
+    following = {s["slug"]: pub_order[(i + 1) % len(pub_order)] for i, s in enumerate(pub_order)}
     for s in songs:
         if s.get("status") == "published":
-            (OUT / "songs" / f"{s['slug']}.html").write_text(render_song(site, s, root="../"), encoding="utf-8")
+            (OUT / "songs" / f"{s['slug']}.html").write_text(
+                render_song(site, s, root="../", nxt=following[s["slug"]]), encoding="utf-8")
             wanted.add(f"{s['slug']}.html")
             built += 1
 
