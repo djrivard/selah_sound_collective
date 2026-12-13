@@ -623,7 +623,7 @@ def render_listen(site, root=""):
 
 # A distinct description per page; sharing one is duplicate content.
 PAGE_DESC = {
-    "about.html": ("Selah Sound Collective sets Scripture to modern Christian music \u2014 over 230 songs "
+    "about.html": ("Selah Sound Collective sets Scripture to modern Christian music \u2014 over 250 songs "
                    "from Genesis to Revelation. Produced by Dominic Rivard; gifts send children to camp."),
     "listen.html": ("Stream Selah Sound Collective on Spotify, Apple Music, YouTube, Deezer and Amazon "
                     "Music \u2014 modern Christian songs drawn from Scripture and the psalms."),
@@ -679,7 +679,7 @@ def render_about(site, root=""):
     <div class="about-cols">
     <div class="prose" style="margin:0">
     <p>The name comes from the psalms. Seventy-one times, right in the middle of the singing, one small word appears: <em>Selah</em>. Most scholars read it as a musical instruction. Stop here. Let the last line land before the next one begins.</p>
-    <p>Selah Sound Collective was built on that instruction: over 230 songs that each take a passage of Scripture &mdash; a vow, a psalm, a moment of deliverance &mdash; and give it a melody you can sit inside. These are modern settings, and no two sound alike.</p>
+    <p>Selah Sound Collective was built on that instruction: over {over} songs that each take a passage of Scripture &mdash; a vow, a psalm, a moment of deliverance &mdash; and give it a melody you can sit inside. These are modern settings, and no two sound alike.</p>
     </div>
     <div class="about-photo">
     <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
@@ -689,6 +689,7 @@ def render_about(site, root=""):
     <div class="prose">
     <p class="scripture">&ldquo;Speak to one another with psalms, hymns, and songs from the Spirit.&rdquo;<br><cite style="font-style:normal;font-size:.82em;letter-spacing:.08em">Ephesians 5:19</cite></p>
     <p>A song travels further than a page. You can read Ruth&rsquo;s vow and admire it; humming it for a week is harder to walk away from. That&rsquo;s the hope here: that somewhere between the second verse and the drive home, one of these follows you out of the car and into Monday.</p>
+    <p>These songs and their lyrics are in no way a substitute for God&rsquo;s Word, and they are not a personal interpretation of it. They are a musical and poetic expression of what is written there: one more way to enjoy Scripture, to be inspired by it and to meditate on it. For the lyricist, writing them has been an additional form of Bible study, and listening can be the same for you.</p>
     <p>Selah Sound Collective is the brainchild of <strong>Dominic Rivard</strong>, who wrote the words to most of what you&rsquo;re hearing and produced the music with the help of today&rsquo;s latest technology. The songs are only half of it: what this project raises goes to God&rsquo;s Work, and to sending kids to camp &mdash; the ones who have earned a week away, and the ones whose families cannot get them there. Usually the same kids.</p>
     <p>Thank you for listening. And when a line catches you, do what the psalms say. Pause. <em>Selah.</em></p>
     </div>
