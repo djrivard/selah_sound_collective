@@ -894,7 +894,7 @@ def render_shop(site, root=""):
     if book:
         html_cards += (
             '<button type="button" class="shop-card shop-card-book" data-product="book" aria-pressed="false">'
-            f'<img class="scb-art" src="{vurl(root, "assets/book-of-lyrics.jpg")}" alt="" width="260" height="390" loading="lazy">'
+            f'<img class="scb-art" src="{vurl(root, "assets/book-of-lyrics-3d.webp")}" alt="" width="440" height="782" loading="lazy">'
             '<span class="scb-text">'
             f'<span class="sc-name">{esc(book["title"])}</span>'
             f'<span class="sc-price">{_price(pr["book"])}</span>'
