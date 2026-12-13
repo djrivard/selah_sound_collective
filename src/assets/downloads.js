@@ -67,6 +67,12 @@
       if (inc) inc.hidden = bookOnly;
     }
     if (bookOnly) document.querySelector('.dl-toc').hidden = true;
+    // The music license goes with the songs; a Book-of-Lyrics-only order gets the book notice instead.
+    [['license', bookOnly], ['dlLicLine', bookOnly], ['dlTermsMusic', bookOnly],
+     ['dlTermsBook', !bookOnly], ['dlTermsBookNote', !info.book]].forEach(function (p) {
+      var el = $(p[0]);
+      if (el) el.hidden = p[1];
+    });
 
     $('dlMail').href = 'mailto:?subject=' + encodeURIComponent('My Selah Sound Collective downloads') +
       '&body=' + encodeURIComponent('My private download link (' + info.productName + ', order ' + info.invoice + '):\n\n' + link + '\n');

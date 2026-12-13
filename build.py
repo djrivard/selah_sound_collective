@@ -818,6 +818,13 @@ def render_support(site, root=""):
 
 _SHOP_MAN = []
 
+# The music license (PDF made by tools/license_pdf.py, copied to docs/license/).
+LICENSE_PDF = "license/selah-music-license.pdf"
+
+
+def license_url(root):
+    return f"{root}{LICENSE_PDF}" if (SRC / LICENSE_PDF).exists() else ""
+
 
 def shop_manifest():
     if not _SHOP_MAN:
@@ -914,6 +921,9 @@ def render_shop(site, root=""):
               f'Download button on the song&rsquo;s page. <a href="{root}index.html#libSearch">Browse the songs</a></p>'
               if song_p else "")
     book_lede = ", and the words to every song are gathered in The Book of Lyrics" if book else ""
+    lic = license_url(root)
+    agree = (f'<p class="sco-agree">By purchasing, you agree to the '
+             f'<a href="{lic}" target="_blank" rel="noopener">Selah Music License</a>.</p>' if lic else "")
     return f"""<section class="shop" id="own" data-shop='{esc(json.dumps(cfg, ensure_ascii=False))}'>
     <div class="shop-label">Own the music</div>
     <p class="shop-lede">Take the songs with you. Every song comes as an MP3 with its album art, ready for your phone, car or computer{book_lede}. New songs join your collection as they are released, and every purchase supports the same work as a gift.</p>
@@ -927,6 +937,7 @@ def render_shop(site, root=""):
           <label class="sco-opt"><input type="radio" name="ship" value="intl"><span>Outside Canada &mdash; ${ship['intl']}</span></label>
         </fieldset>
       </div>
+      {agree}
       <div class="sco-pp" id="ppButtons"></div>
       <p class="sco-msg" id="scoMsg" role="status" aria-live="polite"></p>
     </div>
@@ -978,6 +989,36 @@ def render_downloads(site, songs, man, root="../"):
             f'<a class="btn btn-goldline dlg-zip" data-book="epub"><span>EPUB &middot; {_mb(f["epub"]["size"])}</span></a></div>'
             '<p class="dlb-note">The PDF is laid out for printing and reads well on any screen. The EPUB is for e-readers: '
             'for a Kindle, send it to your device with Amazon&rsquo;s Send to Kindle.</p></div></section>')
+    lic = license_url(root)
+    lic_line = (f'<p class="dl-lic-line" id="dlLicLine">Your songs come with the '
+                f'<a href="#license">Selah Music License</a> &mdash; what you may and may not do with them.</p>'
+                if lic else "")
+    lic_html = f"""<section class="dl-license" id="license">
+      <div class="eyebrow">Using the music</div>
+      <h2>Your Music License</h2>
+      <p class="dll-lede">Every song you download comes with a royalty-free license, so the music can go to work in your own projects.</p>
+      <ul class="dll-list">
+        <li><strong>You may</strong>Use the songs in your own videos, podcasts, games, apps and client work, personal or commercial. No further royalties are owed.</li>
+        <li><strong>You may not</strong>Resell or give away the files, register the songs as your own (YouTube Content ID, a distributor or a rights organization), release remixes, or use them to train AI.</li>
+        <li><strong>Ownership</strong>Selah Sound Collective keeps the copyright. A credit, &ldquo;Music by Selah Sound Collective,&rdquo; is appreciated but never required.</li>
+      </ul>
+      <a class="btn btn-goldline dlg-zip" href="{lic}" target="_blank" rel="noopener"><span>Read the full license &middot; PDF</span></a>
+      <p class="dll-fine">This is a summary. The PDF is the agreement.</p>
+    </section>""" if lic else ""
+    mail = '<a href="mailto:selahsoundcollective@gmail.com">selahsoundcollective@gmail.com</a>'
+    if lic:
+        book_note = ('<span id="dlTermsBookNote"> The Book of Lyrics is not part of the music license and is for '
+                     'the purchaser only.</span>' if book_html else "")
+        terms = ('<p class="dl-terms"><span id="dlTermsMusic">These files are for the purchaser only. Use the music '
+                 'in your own projects as the license allows, but please do not send, share, post or resell the MP3 '
+                 f'files themselves.{book_note}</span>'
+                 '<span id="dlTermsBook" hidden>The Book of Lyrics is for the purchaser only. Please do not send, '
+                 'share or distribute it without the explicit consent of Selah Sound Collective.</span>'
+                 f' For permission or any question, write to {mail}.</p>')
+    else:
+        terms = (f'<p class="dl-terms">These music files{" and The Book of Lyrics" if book_html else ""} are for the '
+                 'purchaser only. Please do not send, share or distribute them without the explicit consent of '
+                 f'Selah Sound Collective. For permission or any question, write to {mail}.</p>')
     desc = "Your Selah Sound Collective downloads."
     h = head(site, f"Your Downloads — {site['siteName']}", desc, root, robots="noindex, nofollow")
     body = f"""<body>
@@ -1005,11 +1046,13 @@ def render_downloads(site, songs, man, root="../"):
     <div class="dl-keep">
       <p><strong>Keep this page.</strong> It is your private link to your downloads &mdash; bookmark it, or email it to yourself. Order number: <b id="dlInvoice"></b></p>
       <div class="cta-row"><button class="btn btn-goldline" type="button" id="dlCopy"><span>Copy my link</span></button><a class="btn btn-goldline" id="dlMail"><span>Email me the link</span></a></div>
+      {lic_line}
     </div>
     <nav class="dl-toc">{"".join(toc)}</nav>
     {book_html}
     {"".join(sections)}
-    <p class="dl-terms">These music files{" and The Book of Lyrics" if book_html else ""} are for the purchaser only. Please do not send, share or distribute them without the explicit consent of Selah Sound Collective. For permission or any question, write to <a href="mailto:selahsoundcollective@gmail.com">selahsoundcollective@gmail.com</a>.</p>
+    {lic_html}
+    {terms}
   </div>
 </main>
 {footer(site, root)}
@@ -1137,6 +1180,8 @@ def main():
     shutil.copytree(SRC / "covers", OUT / "covers")
     if (SRC / "thumbs").is_dir():
         shutil.copytree(SRC / "thumbs", OUT / "thumbs")
+    if (SRC / "license").is_dir():
+        shutil.copytree(SRC / "license", OUT / "license")
     if have_src_audio and not remote_audio:
         shutil.copytree(src_audio, OUT / "audio", dirs_exist_ok=True)
 
