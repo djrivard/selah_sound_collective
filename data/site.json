@@ -126,18 +126,18 @@
     },
     "book": {
       "title": "The Book of Lyrics",
-      "songs": 253,
-      "pages": 282,
+      "songs": 254,
+      "pages": 283,
       "files": {
         "pdf": {
           "key": "selah-book-of-lyrics.pdf",
           "file": "Selah Sound Collective - The Book of Lyrics.pdf",
-          "size": 20476675
+          "size": 20493412
         },
         "epub": {
           "key": "selah-book-of-lyrics.epub",
           "file": "Selah Sound Collective - The Book of Lyrics.epub",
-          "size": 15412931
+          "size": 15471864
         }
       }
     }
