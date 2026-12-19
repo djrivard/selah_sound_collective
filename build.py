@@ -911,8 +911,8 @@ def render_shop(site, root=""):
             '<span class="scb-text">'
             f'<span class="sc-name">{esc(book["title"])}</span>'
             f'<span class="sc-price">{_price(pr["book"])}</span>'
-            f'<span class="sc-count">The lyrics of every song &middot; {book["pages"]} pages</span>'
-            f'<span class="sc-desc">All {total} songs with their cover art and scripture, in the order of the Bible. '
+            f'<span class="sc-count">The lyrics of {book.get("songs", total)} songs &middot; {book["pages"]} pages</span>'
+            f'<span class="sc-desc">{book.get("songs", total)} songs with their cover art and scripture, in the order of the Bible. '
             'You get two files: a PDF to print or read on any device, and an EPUB for Kindle and other e-readers.</span>'
             '</span></button>')
     cfg = {"clientId": shop["paypalClientId"], "currency": shop.get("currency", "CAD"),
@@ -988,7 +988,7 @@ def render_downloads(site, songs, man, root="../"):
             '<section class="dl-group dl-book" id="dlBook" hidden>'
             f'<img class="dlb-art" src="{vurl(root, "assets/book-of-lyrics.jpg")}" alt="" width="130" height="195" loading="lazy">'
             f'<div class="dlb-text"><h2>{esc(book["title"])}</h2>'
-            f'<div class="dlg-sub">The lyrics of every song &middot; {book["pages"]} pages'
+            f'<div class="dlg-sub">The lyrics of {book.get("songs", "every")} songs &middot; {book["pages"]} pages'
             '<span id="dlBookInc"> &middot; included with your collection</span></div>'
             '<div class="dlb-btns">'
             f'<a class="btn btn-goldline dlg-zip" data-book="pdf"><span>PDF &middot; {_mb(f["pdf"]["size"])}</span></a>'

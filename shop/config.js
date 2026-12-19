@@ -46,6 +46,7 @@ export const CONFIG = {
   },
   "book": {
     "title": "The Book of Lyrics",
+    "songs": 253,
     "pages": 282,
     "files": {
       "pdf": {

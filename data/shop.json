@@ -100,10 +100,10 @@
    "title": "The Gospels & Acts",
    "subtitle": "Matthew – Acts",
    "testament": "nt",
-   "count": 17,
+   "count": 18,
    "zipFile": "Selah Sound Collective - The Gospels & Acts.zip",
-   "sig": "ffbad1deec91187e",
-   "zipSize": 121470567
+   "sig": "128db0fbbbe63ff0",
+   "zipSize": 128450949
   },
   "letters": {
    "title": "The Letters & Revelation",
@@ -1700,52 +1700,59 @@
    "size": 7576084,
    "file": "Running To Meet Me (Luke 15.11-32) - Selah Sound Collective.mp3"
   },
-  "one-thing-lacked": {
+  "one-turned-back": {
    "group": "gospels",
    "track": 11,
-   "sig": "d6c3c22a699610cd",
+   "sig": "5f9eb46f14ccf741",
+   "size": 6980142,
+   "file": "One Turned Back (Luke 17.11-19) - Selah Sound Collective.mp3"
+  },
+  "one-thing-lacked": {
+   "group": "gospels",
+   "track": 12,
+   "sig": "deaa094aec5becc5",
    "size": 5602815,
    "file": "One Thing Lacked (Luke 18.18-23) - Selah Sound Collective.mp3"
   },
   "till-i-come": {
    "group": "gospels",
-   "track": 12,
-   "sig": "383825fb5cfbf33d",
+   "track": 13,
+   "sig": "79f4f5de02bde4e7",
    "size": 6205774,
    "file": "Till I Come (Luke 19.11-29) - Selah Sound Collective.mp3"
   },
   "under-the-fig-tree": {
    "group": "gospels",
-   "track": 13,
-   "sig": "9c3442a4f2252488",
+   "track": 14,
+   "sig": "a8957acf8dd27be4",
    "size": 8142341,
    "file": "Under The Fig Tree (John 1.48-51) - Selah Sound Collective.mp3"
   },
   "let-them-be-one": {
    "group": "gospels",
-   "track": 14,
-   "sig": "544bffdcb004da1d",
+   "track": 15,
+   "sig": "4328ba06b41d832d",
    "size": 6979842,
    "file": "Let Them Be One (John 17) - Selah Sound Collective.mp3"
   },
   "rushing-wind": {
    "group": "gospels",
-   "track": 15,
-   "sig": "d50b28f66bd13bba",
+   "track": 16,
+   "sig": "b7e65f687f72c878",
    "size": 7961132,
    "file": "Rushing Wind (Acts 2) - Selah Sound Collective.mp3"
   },
   "damascus-road": {
    "group": "gospels",
-   "track": 16,
-   "sig": "929bdb9712c35c9f",
+   "track": 17,
+   "sig": "b83eb45d9d52e171",
    "size": 6681437,
    "file": "Damascus Road (Acts 9) - Selah Sound Collective.mp3"
   },
   "river-at-midnight": {
    "group": "gospels",
-   "track": 17,
-   "sig": "a46cd37d138dc746",
+   "track": 18,
+   "sig": "503503ecba8939f4",
    "size": 6884067,
    "file": "River At Midnight (Acts 16.25-26) - Selah Sound Collective.mp3"
   },
